@@ -1,11 +1,13 @@
 ---
 import Marca from './Marca.astro';
+import Icono from './Icono.astro';
+import { APK } from '../lib/apk';
 import { idiomaDe, PAGINAS, textos, type Pagina } from '../i18n';
 /** `pagina` dice dónde está la cabecera: fuera de la portada los enlaces vuelven a ella. */
 interface Props { pagina?: Pagina }
 const { pagina = 'inicio' } = Astro.props;
 const i = idiomaDe(Astro.currentLocale);
-const t = textos(i).cabecera;
+const t = textos(i).cabecera, { descargar } = textos(i).cierre;
 const inicio = pagina === 'inicio' ? '' : PAGINAS.inicio[i];
 const L = ['funciones', 'me-alcanza', 'privacidad', 'preguntas'].map((h, k) => [h, t.enlaces[k]]);
 ---
@@ -17,6 +19,7 @@ const L = ['funciones', 'me-alcanza', 'privacidad', 'preguntas'].map((h, k) => [
     {([['es', 'ES, español'], ['en', 'EN, English']] as const).map(([l, n]) =>
       <a href={PAGINAS[pagina][l]} lang={l} hreflang={l} aria-label={n} aria-current={l === i ? 'true' : undefined} data-idioma>{l.toUpperCase()}</a>)}
   </div>
+  <a class="dw-boton dw-cab-apk" href={APK.url} download={APK.nombre}><Icono n="download" t={20}/>{descargar}</a>
   <button class="dw-menu-b" type="button" popovertarget="dw-menu" aria-label={t.menu}><i></i></button>
-  <nav class="dw-menu" id="dw-menu" popover aria-label={t.menu}>{L.map(([h, n]) => <a href={`${inicio}#${h}`}>{n}</a>)}</nav>
+  <nav class="dw-menu" id="dw-menu" popover aria-label={t.menu}>{L.map(([h, n]) => <a href={`${inicio}#${h}`}>{n}</a>)}<a class="dw-boton" href={APK.url} download={APK.nombre}><Icono n="download"/>{descargar}</a></nav>
 </header>

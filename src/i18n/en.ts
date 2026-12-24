@@ -100,12 +100,15 @@ const en: typeof es = {
       ['Do I have to log every expense?', 'Yes, for now you add them yourself: amount, category and save. If you spent nothing, just tap “I spent nothing today”. Automatic payment detection is coming soon, on Android only.'],
       ['Where is my data stored?', 'On your phone. You do not create a cloud account, and you decide when to make a backup and where to keep it.'],
       ['Does it work if I earn a different amount each month?', 'Yes. It only uses the money you have already received, never the money you expect.'],
-      ['When does it come out?', 'The app is in development and has no date yet. It will be on Google Play and the App Store.'],
+      ['When does it come out?', 'You can already try it on Android: download the APK at the end of this page. Your phone will ask for permission to install it. It is still in development and has no date yet on Google Play or the App Store.'],
     ],
   },
   cierre: {
     titulo: 'Light your first streak',
-    texto: 'DailyWise is in development and has no release date yet.',
+    texto: 'DailyWise is still in development, but you can already try it on Android.',
+    descargar: 'Download APK',
+    github: 'View on GitHub',
+    detalle: (version, mb) => `Version ${version}`,
     tiendas: 'Coming soon to',
   },
   pie: {

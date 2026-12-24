@@ -51,6 +51,7 @@ Abre <http://localhost:4321/>. La versión en inglés está en <http://localhost
 | Los datos de ejemplo y sus reglas | [`src/lib/ejemplo.ts`](src/lib/ejemplo.ts) |
 | Las paradas, los clips y el encuadre | [`src/lib/recorrido.ts`](src/lib/recorrido.ts) |
 | Privacidad y términos | [`src/pages/`](src/pages) y [`src/pages/en/`](src/pages/en), un archivo por idioma |
+| El APK que se descarga | `app/app-release.apk`, y su versión en [`src/lib/apk.ts`](src/lib/apk.ts) |
 | Colores y estilos | [`src/styles/dw.css`](src/styles/dw.css) |
 
 > [!IMPORTANT]
@@ -67,10 +68,11 @@ src/
 ├── scripts/      Motor del recorrido e interacciones
 └── styles/       dw.css (dentro de .dw) y Tailwind con prefijo tw:
 public/
-├── video/        Clips en 1080p, y en 720p con sufijo -m
+├── video/        Clips en 1080p; -2k para pantallas grandes, -m para celular
 ├── world/        Imagen fija y pantalla de la app de cada parada
 ├── capturas/     Capturas reales de la app 1.6.2, con datos de ejemplo
 └── secciones/    Videos de Privacidad y del cierre
+app/              APK de Android que se descarga desde la página
 media/            Escenas originales, clips en 2K y prompts
 scripts/          pantallas.py, que coloca las capturas en el teléfono 3D
 ```
@@ -91,7 +93,7 @@ El motor [`scroll-world.js`](src/scripts/scroll-world.js) es una adaptación de 
 python scripts/pantallas.py
 ```
 
-El resultado son las capas transparentes `public/world/N-*-app.webp` y `-app-m.webp`, con el mismo encuadre que cada escena.
+El resultado son las capas transparentes `public/world/N-*-app.webp`, `-app-2k.webp` y `-app-m.webp`, con el mismo encuadre que cada escena.
 
 </details>
 
@@ -100,17 +102,16 @@ El resultado son las capas transparentes `public/world/N-*-app.webp` y `-app-m.w
 
 <br>
 
-Los originales en 2K vienen en BT.601 sin etiqueta y el navegador lee BT.709. Sin esta conversión, el color cambia en cada unión. Reemplaza `N` por el número del clip:
+Los originales en 2K vienen en BT.601 sin etiqueta y con bloques de compresión en las zonas oscuras. [`scripts/video.sh`](scripts/video.sh) corrige las dos cosas. Reemplaza `N` por el número del clip:
 
 ```bash
-ffmpeg -i media/scroll-world/h3/clips/2k/clip-N.mp4 -an \
-  -vf "scale=1920:1080:flags=lanczos:in_color_matrix=bt601:in_range=tv:out_color_matrix=bt709:out_range=tv,format=yuv420p" \
-  -c:v libx264 -preset slow -crf 25 -g 6 -keyint_min 6 -sc_threshold 0 \
-  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
-  -movflags +faststart public/video/clip-N.mp4
+C=media/scroll-world/h3/clips/2k/clip-N.mp4
+bash scripts/video.sh $C public/video/clip-N-2k.mp4 2560:1440 25 6
+bash scripts/video.sh $C public/video/clip-N.mp4 1920:1080 23 6
+bash scripts/video.sh $C public/video/clip-N-m.mp4 1280:720 23 4
 ```
 
-Para el celular usa `scale=1280:720`, `-crf 26 -g 4 -keyint_min 4` y el sufijo `-m`.
+La versión `-2k` se sirve en pantallas grandes o de alta densidad, `-m` en el celular y la otra en el resto.
 
 </details>
 

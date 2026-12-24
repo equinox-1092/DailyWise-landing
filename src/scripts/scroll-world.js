@@ -16,6 +16,8 @@
    - Con movimiento reducido o ahorro de datos solo quedan los stills.
    ========================================================================== */
 
+import { GRANDE } from '../lib/rutas';
+
 /** Pantalla vertical o casi cuadrada: escena arriba y texto debajo. Igual que en dw.css. */
 const VERTICAL = '(max-aspect-ratio: 5/4)';
 
@@ -91,16 +93,20 @@ export function mountScrollWorld(container, config) {
     SEGMENTS.forEach((s) => { const m = s.video || s.img; if (m) m.style.objectPosition = `${encuadreDe(s)}% 50%`; if (s.app) s.app.style.objectPosition = `${encuadreDe(s)}% 50%`; });
   }
 
+  // Se decide una sola vez, para que las paradas y los tramos tengan siempre la misma nitidez.
+  const grande = matchMedia(GRANDE).matches;
+  const en2k = (ruta) => (grande ? ruta.replace(/(\.\w+)$/, '-2k$1') : ruta);
+
   function loadStill(s) {
     if (!s.img || s.img.src) return;
-    s.img.src = isMobile() ? s.stillM : s.still;
-    s.app.src = s.img.src.replace(/(-m)?\.webp$/, '-app$1.webp');
+    s.img.src = isMobile() ? s.stillM : en2k(s.still);
+    s.app.src = s.img.src.replace(/(-m|-2k)?\.webp$/, '-app$1.webp');
   }
 
   function loadClip(s) {
     if (s.loading || !s.clip) return;
     s.loading = true;
-    fetch(isMobile() ? s.clipM : s.clip)
+    fetch(isMobile() ? s.clipM : en2k(s.clip))
       .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
       .then((blob) => {
         const v = document.createElement('video');

@@ -1,7 +1,7 @@
 ---
 import '../styles/dw.css';
 import '../styles/tailwind.css';
-import { MUNDO, RECURSOS } from '../lib/rutas';
+import { GRANDE, MUNDO, RECURSOS } from '../lib/rutas';
 import { idiomaDe, PAGINAS, type Pagina } from '../i18n';
 /** Con `pagina`, el buscador sabe cuál es la versión en el otro idioma. */
 interface Props { titulo: string; descripcion: string; pagina?: Pagina; noindex?: boolean; recorrido?: boolean }
@@ -34,7 +34,8 @@ const og = url(`${RECURSOS}/og${i === 'en' ? '-en' : ''}.webp`);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     {recorrido && <link rel="preload" as="image" type="image/webp" fetchpriority="high" href={`${MUNDO}/0-hero-m.webp`} media="(max-width: 860px)" />}
-    {recorrido && <link rel="preload" as="image" type="image/webp" fetchpriority="high" href={`${MUNDO}/0-hero.webp`} media="(min-width: 861px)" />}
+    {recorrido && <link rel="preload" as="image" type="image/webp" fetchpriority="high" href={`${MUNDO}/0-hero.webp`} media={`(min-width: 861px) and (not (${GRANDE}))`} />}
+    {recorrido && <link rel="preload" as="image" type="image/webp" fetchpriority="high" href={`${MUNDO}/0-hero-2k.webp`} media={GRANDE} />}
     <link rel="preload" as="font" type="font/woff2" crossorigin href={`${RECURSOS}/fonts/poppins-latin-700-normal.woff2`} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={`${RECURSOS}/fonts/poppins-latin-400-normal.woff2`} />
   </head>

@@ -1,7 +1,7 @@
 ---
 import { ALTO_TOTAL, CONFIG, PARADAS } from '../lib/recorrido';
 import { presupuestoHoy, soles } from '../lib/ejemplo';
-import { MUNDO } from '../lib/rutas';
+import { GRANDE, MUNDO } from '../lib/rutas';
 import Icono from './Icono.astro';
 import { textos } from '../i18n';
 const monto = soles(presupuestoHoy);
@@ -15,10 +15,12 @@ const t = textos(Astro.currentLocale).recorrido;
       <div class="dw-escena" data-escena>
         <picture>
           <source media="(max-width: 860px)" srcset={`${MUNDO}/0-hero-m.webp`} />
+          <source media={GRANDE} srcset={`${MUNDO}/0-hero-2k.webp`} />
           <img src={`${MUNDO}/0-hero.webp`} alt="" width="1920" height="1080" fetchpriority="high" />
         </picture>
         <picture>
           <source media="(max-width: 860px)" srcset={`${MUNDO}/0-hero-app-m.webp`} />
+          <source media={GRANDE} srcset={`${MUNDO}/0-hero-app-2k.webp`} />
           <img src={`${MUNDO}/0-hero-app.webp`} alt="" width="1920" height="1080" data-app />
         </picture>
       </div>

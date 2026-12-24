@@ -100,12 +100,15 @@ const es = {
       ['¿Tengo que anotar cada gasto?', 'Sí, por ahora los registras tú: monto, categoría y guardar. Si no gastaste, basta con marcar “Hoy no gasté”. La detección automática de pagos llegará próximamente, solo en Android.'],
       ['¿Dónde se guardan mis datos?', 'En tu teléfono. No creas una cuenta en la nube, y tú decides cuándo hacer un respaldo y dónde guardarlo.'],
       ['¿Sirve si gano distinto cada mes?', 'Sí. El cálculo usa solo el dinero que ya recibiste, nunca el que esperas recibir.'],
-      ['¿Cuándo sale?', 'La app está en desarrollo y aún no tiene fecha. Saldrá en Google Play y App Store.'],
+      ['¿Cuándo sale?', 'Ya puedes probarla en Android: descarga el APK al final de esta página. Tu teléfono te pedirá permiso para instalarla. Sigue en desarrollo y aún no tiene fecha en Google Play ni App Store.'],
     ],
   },
   cierre: {
     titulo: 'Enciende tu primera racha',
-    texto: 'DailyWise está en desarrollo y aún no tiene fecha de salida.',
+    texto: 'DailyWise sigue en desarrollo, pero ya puedes probarla en Android.',
+    descargar: 'Descargar APK',
+    github: 'Ver en GitHub',
+    detalle: (version: string, mb: string) => `Versión ${version}`,
     tiendas: 'Próximamente en',
   },
   pie: {

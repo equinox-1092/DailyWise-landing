@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { GRANDE } from '../lib/rutas';
 import { leerMonto, meAlcanza, soles, type Resultado } from '../lib/ejemplo';
 
 const raiz = document.querySelector<HTMLElement>('.dw')!;
@@ -195,6 +196,66 @@ if (!quieto) {
         el.style.opacity = `${v}`;
         el.style.transform = `translateY(${(1 - v) * 32}px)`;
       });
+    });
+  }
+
+  /* Cierre: el scroll arma la torre y enciende la llama. El video va en memoria para poder buscar cualquier cuadro. */
+  const encender = $('[data-encender]');
+  if (encender) {
+    const textoFin = $('.dw-final-t', encender)!, capa = $('.dw-final-v', encender)!, luz = $('.dw-final-luz', encender)!, v = $<HTMLVideoElement>('video', encender)!;
+    const alto = matchMedia('(min-height: 560px)'), vertical = matchMedia('(max-aspect-ratio: 1/1)');
+    let pedida = '', fallo = false, t = 0;
+    const base = () => `${v.dataset.torre}${vertical.matches ? '-m' : matchMedia(GRANDE).matches ? '-2k' : ''}`;
+    // Nunca se pide otro cuadro mientras se resuelve el anterior: al terminar, va directo al último pedido.
+    const buscar = () => { if (v.readyState > 0 && !v.seeking && Math.abs(v.currentTime - t * v.duration) > 0.012) v.currentTime = t * v.duration; };
+    v.addEventListener('seeked', buscar);
+    // iOS no pinta un video sin sonido hasta que se reproduce una vez; en ahorro de batería, además, espera un toque.
+    const activar = () => { v.play().then(() => { v.pause(); buscar(); }).catch(() => {}); };
+    v.addEventListener('loadeddata', () => {
+      buscar();
+      if (matchMedia('(pointer: coarse)').matches) { activar(); addEventListener('touchstart', activar, { once: true, passive: true }); }
+    });
+    const ajustar = () => {
+      encender.classList.add('pin');
+      const h = innerHeight, texto = textoFin.offsetHeight;
+      let cabe = texto <= h;
+      // En vertical la torre va debajo del texto: la punta de la llama está al 41 % del cuadro. Si queda muy chica, la sección no se fija.
+      encender.style.removeProperty('--alto');
+      if (vertical.matches) {
+        const a = Math.min(0.76 * h, 1.78 * innerWidth, (1.04 * h - texto - 14) / 0.59);
+        cabe = a >= 0.48 * h;
+        if (cabe) encender.style.setProperty('--alto', `${Math.round(a)}px`);
+      }
+      encender.classList.toggle('pin', !fallo && alto.matches && cabe);
+    };
+    const cargar = () => {
+      if (pedida === base()) return;
+      const esta = pedida = base();
+      v.poster = `${esta.replace(/-2k$/, '')}-inicio.webp`;
+      fetch(`${esta}.mp4`).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${r.status}`)))).then((b) => {
+        if (esta !== pedida) return;
+        if (v.src) URL.revokeObjectURL(v.src);
+        v.src = URL.createObjectURL(b);
+        v.load();
+      }).catch(() => { fallo = true; ajustar(); });
+    };
+    const cerca = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      cerca.disconnect();
+      cargar();
+      vertical.addEventListener('change', cargar);
+    }, { rootMargin: '200% 0px' });
+    cerca.observe(encender);
+    ajustar();
+    let ancho = innerWidth;
+    // En el celular la barra del navegador cambia el alto al desplazarse: ahí no se recalcula, para que nada salte.
+    addEventListener('resize', () => { if (ancho !== innerWidth || !matchMedia('(pointer: coarse)').matches) { ancho = innerWidth; ajustar(); } });
+    document.fonts.ready.then(ajustar);
+    escena(() => tope(-encender.getBoundingClientRect().top / (encender.offsetHeight - innerHeight || 1)), (p) => {
+      t = tope((p - 0.03) / 0.8) * 0.995;
+      buscar();
+      luz.style.opacity = `${suave(p, 0.7, 0.84)}`;
+      capa.classList.toggle('viva', p > 0.84);
     });
   }
 

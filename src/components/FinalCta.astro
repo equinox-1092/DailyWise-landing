@@ -1,15 +1,28 @@
 ---
 import Icono from './Icono.astro';
-import Clip from './Clip.astro';
-import { SECCIONES } from '../lib/rutas';
+import { GRANDE, SECCIONES } from '../lib/rutas';
+import { APK, REPOSITORIO } from '../lib/apk';
 import { textos } from '../i18n';
 const t = textos(Astro.currentLocale).cierre;
+const torre = `${SECCIONES}/torre`;
 ---
-<section class="dw-final" aria-labelledby="fin-t">
-  <div class="dw-final-v" aria-hidden="true"><img src={`${SECCIONES}/cierre-final.webp`} alt="" width="1600" height="900" loading="lazy" decoding="async"/><Clip nombre="cierre"/></div>
-  <div class="dw-final-t tw:relative tw:z-1 tw:mx-auto tw:w-full tw:max-w-[1440px] tw:px-[var(--pag)]">
-    <h2 id="fin-t" class="tw:max-w-[11ch]" data-entra>{t.titulo}</h2>
-    <p class="tw:mt-6 tw:max-w-[36ch] tw:text-lg tw:text-niebla">{t.texto}</p>
-    <p class="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:gap-x-6 tw:gap-y-3 tw:text-xl"><b>{t.tiendas}</b><span class="tw:inline-flex tw:items-center tw:gap-2"><Icono n="google-play" t={24}/>Google Play</span><span class="tw:inline-flex tw:items-center tw:gap-2"><Icono n="apple" t={24}/>App Store</span></p>
+{/* El scroll arma la torre y enciende la llama (dw.ts). Sin JavaScript, con movimiento reducido o si el video falla, queda la torre encendida. */}
+<section class="dw-final" aria-labelledby="fin-t" data-encender>
+  <div class="dw-final-fijo">
+    <div class="dw-final-v" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset={`${torre}-m.webp`} width="1080" height="1920"/><source media={GRANDE} srcset={`${torre}-2k.webp`}/><img src={`${torre}.webp`} alt="" width="1920" height="1080" loading="lazy" decoding="async"/></picture>
+      <video data-torre={torre} muted playsinline preload="none" tabindex="-1"></video>
+      <i class="dw-final-luz"></i>
+    </div>
+    <div class="dw-final-t">
+      <h2 id="fin-t">{t.titulo}</h2>
+      <p class="dw-final-p tw:text-lg tw:text-niebla">{t.texto}</p>
+      <div class="dw-final-b tw:flex tw:flex-wrap tw:gap-3">
+        <a class="dw-boton tw:gap-2.5" href={APK.url} download={APK.nombre} aria-describedby="fin-apk"><Icono n="download"/>{t.descargar}</a>
+        <a class="dw-boton dw-boton-2 tw:gap-2.5" href={REPOSITORIO}><Icono n="github"/>{t.github}</a>
+      </div>
+      <p id="fin-apk" class="tw:mt-3 tw:text-niebla">{t.detalle(APK.version, APK.mb)}</p>
+      <p class="dw-final-s tw:flex tw:flex-wrap tw:items-center tw:gap-x-5 tw:gap-y-2"><b>{t.tiendas}</b><span class="tw:inline-flex tw:items-center tw:gap-2"><Icono n="google-play" t={24}/>Google Play</span><span class="tw:inline-flex tw:items-center tw:gap-2"><Icono n="apple" t={24}/>App Store</span></p>
+    </div>
   </div>
 </section>

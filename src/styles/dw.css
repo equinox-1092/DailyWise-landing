@@ -39,6 +39,7 @@
 /* Botón principal: el único ámbar con peso en cada pantalla */
 .dw-boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:16px;background:var(--ambar);color:var(--tinta);font-weight:600;font-size:1.05rem;line-height:1.3;text-decoration:none;cursor:pointer;transition:transform .16s var(--sale),background-color .16s ease}
 .dw-boton:active{transform:scale(.97)}
+.dw-boton-2{background:var(--panel);color:var(--tx);box-shadow:inset 0 0 0 1px var(--linea)}
 
 /* Cabecera: píldora flotante */
 .dw-cab{position:fixed;z-index:50;top:calc(16px + env(safe-area-inset-top,0px));left:var(--pag);display:flex;align-items:center;gap:clamp(14px,2vw,30px);height:60px;padding:0 24px 0 16px;border-radius:99px;background:rgba(4,34,32,.88);box-shadow:inset 0 0 0 1px var(--linea);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -47,7 +48,7 @@
 .dw-cab>nav:not(.dw-menu) a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:.95rem;white-space:nowrap}
 .dw-cab nav [aria-current]{color:var(--menta);font-weight:600}
 /* Idioma: los dos a la vista y el activo sobre la pastilla. Cada enlace se toca en 44 px aunque la pista mida 36. */
-.dw-idioma{--lado:0;position:relative;display:grid;grid-template-columns:repeat(2,38px);padding:3px;margin-right:-12px;border-radius:99px;background:var(--panel);font-weight:600;font-size:.875rem;line-height:1}
+.dw-idioma{--lado:0;position:relative;display:grid;grid-template-columns:repeat(2,38px);padding:3px;border-radius:99px;background:var(--panel);font-weight:600;font-size:.875rem;line-height:1}
 .dw-idioma:has(a:last-child[aria-current]){--lado:1}
 .dw-idioma::before{content:"";position:absolute;inset:3px auto 3px 3px;width:38px;border-radius:99px;background:var(--niebla);transform:translateX(calc(var(--lado)*100%));transition:transform .28s var(--curva)}
 .dw-idioma a{position:relative;display:grid;place-items:center;height:30px;border-radius:99px;color:var(--niebla);text-decoration:none;transition:color .2s ease}
@@ -55,6 +56,8 @@
 .dw-idioma a::after{content:"";position:absolute;inset:-7px 0 -7px -6px}
 .dw-idioma a:last-child::after{inset:-7px -6px -7px 0}
 .dw-idioma a:not([aria-current]):active{transform:scale(.96)}
+/* Verde y no ámbar: el ámbar queda para el botón principal de cada pantalla. */
+.dw-cab-apk{gap:7px;min-height:44px;margin:0 -16px 0 calc(8px - clamp(14px,2vw,30px));padding:0 18px 0 14px;border-radius:99px;background:var(--verde);color:var(--tx);font-size:.95rem;white-space:nowrap}
 .dw-menu-b{display:none;width:44px;height:44px;border:0;border-radius:50%;background:none;cursor:pointer;place-items:center}
 .dw-menu-b i,.dw-menu-b i::before{content:"";display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s var(--sale)}
 .dw-menu-b i{transform:translateY(-3px)}.dw-menu-b i::before{transform:translateY(6px)}
@@ -64,6 +67,7 @@
 @starting-style{.dw-menu:popover-open{opacity:0;transform:scale(.97)}}
 .dw-menu a{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:14px;text-decoration:none;font-weight:600;font-size:1.1rem}
 .dw-menu a:active{background:var(--panel)}
+.dw-menu .dw-boton{justify-content:center;gap:10px;margin-top:8px;background:var(--ambar);color:var(--tinta)}
 
 /* Recorrido. Sin JavaScript queda como una lista de textos sobre la primera escena. */
 .dw-mundo{position:relative;background:var(--fondo)}
@@ -73,6 +77,8 @@
 .dw-js .dw-fijo{position:sticky;top:0;height:100vh;height:100lvh}
 .dw-escenas{position:absolute;inset:0;overflow:hidden;isolation:isolate}
 .dw-escena{position:absolute;inset:0;z-index:0}
+/* Grano casi invisible: rompe los escalones que 8 bits por color dejan en los degradados oscuros. */
+.dw-escenas::after,.dw-final-v::before,.dw-domo::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:url(/dw/grano.png)}
 /* 110 % y sube 1 %: deja más aire oscuro a la izquierda sin cortar la llama ni las cuentas de la racha. */
 .dw-escena img,.dw-escena video{position:absolute;left:0;top:-1%;width:110%;height:110%;max-width:none;object-fit:cover;object-position:0% 50%}
 .dw-escena video{opacity:0}.dw-escena video.on{opacity:1}
@@ -108,12 +114,12 @@
 /* Pantalla vertical: escena arriba, ambilight detrás y texto debajo. La misma consulta está en scroll-world.js. */
 @media(max-aspect-ratio:5/4){
   /* Baja 60 px para que la cabecera no tape la llama de la racha. */
-  .dw-js .dw-escenas{top:60px;bottom:auto;height:54svh;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 80%,transparent)}
+  .dw-js .dw-escenas{top:60px;bottom:auto;height:50svh;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 80%,transparent)}
   .dw-escena img,.dw-escena video{top:0;width:100%;height:100%}
   .dw-ambilight{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(20px);opacity:.5}
-  .dw-velo{background:linear-gradient(transparent 46svh,rgba(6,48,45,.72) 60svh)}
-  .dw-js .dw-parada{left:var(--pag);right:var(--pag);width:auto;max-width:620px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-  .dw-js .dw-parada:not(.dw-parada-hero){bottom:auto;top:calc(54svh + 44px)}
+  .dw-velo{background:linear-gradient(transparent 42svh,rgba(6,48,45,.72) 56svh)}
+  .dw-js .dw-parada{left:var(--pag);right:var(--pag);width:auto;max-width:620px;top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .dw-js .dw-parada:not(.dw-parada-hero){bottom:auto;top:calc(50svh + 60px)}
   .dw-parada h1{font-size:clamp(1.8rem,min(8.4vw,4.6svh),3.6rem)}
   .dw-parada h2{font-size:clamp(1.65rem,min(7.6vw,4.4svh),3.2rem)}
   .dw-parada p{font-size:clamp(.97rem,min(4.1vw,2svh),1.3rem);line-height:1.5;margin-top:clamp(6px,1.2svh,16px)}
@@ -121,7 +127,11 @@
   .dw-parada>.dw-boton{margin-top:clamp(10px,1.8svh,24px)}
   .dw-parada-hero .dw-boton{width:100%;max-width:420px}
   .dw-notas{margin-top:clamp(8px,1.2svh,16px);font-size:.9rem}
-  .dw-ruta{display:none}
+  /* Las siete paradas no caben escritas: la línea avanza y solo se lee la actual. */
+  .dw-ruta{grid-template-columns:repeat(7,minmax(0,1fr));top:calc(100svh - 52px - env(safe-area-inset-bottom,0px))}
+  .dw-ruta a{padding-top:0;font-size:.875rem;white-space:nowrap}
+  .dw-ruta a:last-child{justify-content:flex-end}
+  .dw-ruta a:not([aria-current],:focus-visible){color:transparent}
 }
 @media(max-aspect-ratio:5/4) and (max-height:640px){
   .dw-js .dw-escenas{height:40svh}.dw-js .dw-parada:not(.dw-parada-hero){top:calc(40svh + 60px)}.dw-parada .dw-notas{display:none}
@@ -132,7 +142,7 @@
 }
 @media(max-width:1000px){
   .dw-cab{left:50%;transform:translateX(-50%);gap:10px;padding:0 6px 0 14px;width:max-content;max-width:calc(100vw - 24px)}
-  .dw-cab>nav:not(.dw-menu){display:none}.dw-menu-b{display:grid}.dw-idioma{margin-right:-4px}
+  .dw-cab>nav:not(.dw-menu),.dw-cab-apk{display:none}.dw-menu-b{display:grid}.dw-idioma{margin-right:-4px}
 }
 
 /* Pila de monedas: motivo de toda la página */
@@ -331,12 +341,39 @@
 .dw-clip{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dw-js .dw-clip:not(.fuera){display:block}
 
-/* Cierre: la llama se enciende sobre la última pila, a la derecha del texto */
-.dw-final{position:relative;display:flex;align-items:center;min-height:min(42vw,1000px);overflow:hidden;background:#04211F}
-.dw-final-t{padding-block:144px}
-.dw-final-v{--borde:max(0px,(100vw - var(--caja))/2);position:absolute;inset:0 auto 0 var(--borde);width:calc((100% - var(--borde))*1.08)}
-@media(min-width:1500px){.dw-final-v{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%);mask-image:linear-gradient(90deg,transparent,#000 36%)}}
-.dw-final-v>*{width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% 60%}
+/* Cierre: el scroll arma la torre de monedas y enciende la llama. Con .pin la escena llena la pantalla y se queda fija (dw.ts). */
+.dw-final{background:#04211F}
+.dw-final.pin{height:300svh}
+.dw-final-fijo{position:relative;display:flex;align-items:center;min-height:min(56vw,860px);overflow:hidden}
+.pin>.dw-final-fijo{position:sticky;top:0;height:100svh;min-height:0}
+.dw-final-v{position:absolute;inset:0}
+.dw-final-v :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:74% 60%}
+.dw-final-v video{visibility:hidden}
+.pin .dw-final-v video{visibility:visible}
+.dw-final-luz{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 74% 24%,rgb(245 158 11/.2),rgb(245 158 11/.07) 24%,rgb(245 158 11/0) 52%)}
+.dw-final-t{position:relative;width:100%;max-width:var(--caja);margin-inline:auto;padding:112px var(--pag) 56px}
+.dw-final-t>*{max-width:min(44vw,640px)}
+.dw-final h2{max-width:min(46vw,760px);font-size:clamp(2.1rem,min(5.6vw,11svh),6rem);line-height:1;letter-spacing:-.045em}
+.dw-final-p{margin-top:clamp(14px,2.6svh,26px)}
+.dw-final-p,.dw-final-s{text-wrap:pretty}
+.dw-final-b{margin-top:clamp(18px,3.4svh,34px)}
+.dw-final-s{margin-top:clamp(16px,3.4svh,34px);font-size:1.05rem}
+@media(max-aspect-ratio:1/1){
+  .dw-final{--alto:min(76svh,178vw);background:var(--fondo)}
+  .dw-final-fijo{align-items:flex-start;min-height:0;padding-bottom:min(118vw,620px)}
+  .pin>.dw-final-fijo{padding-bottom:0}
+  .dw-final-t{padding-block:84px 0}
+  .dw-final-t>*{max-width:34rem}
+  .dw-final h2{max-width:none;font-size:clamp(2.1rem,min(10.6vw,6svh),5rem)}
+  /* La torre ocupa la parte baja y detrás del texto las monedas quedan tenues; los bordes se funden con el fondo cuando la pantalla es más ancha que el video. */
+  .dw-final-v{--masc:linear-gradient(transparent,rgb(0 0 0/.16) 12%,rgb(0 0 0/.16) 27%,#000 40%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);inset:auto 0 -4svh;width:min(100%,var(--alto)*.5625);height:var(--alto);margin-inline:auto;-webkit-mask-image:var(--masc);mask-image:var(--masc);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .dw-final-v :is(img,video){object-position:50% 100%}
+  .dw-final-luz{background:radial-gradient(circle at 50% 41%,rgb(245 158 11/.18),rgb(245 158 11/.06) 26%,rgb(245 158 11/0) 56%)}
+}
+/* La llama ya encendida sigue viva: su luz tiembla. */
+@media(prefers-reduced-motion:no-preference){.pin .dw-final-v.viva::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 74% 24%,rgb(255 181 52/.16),rgb(255 181 52/0) 20%);animation:dw-llama 2.6s ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){.pin .dw-final-v.viva::after{background:radial-gradient(circle at 50% 41%,rgb(255 181 52/.16),rgb(255 181 52/0) 26%)}}
+@keyframes dw-llama{0%,100%{opacity:.5}18%{opacity:.9}37%{opacity:.6}58%{opacity:1}79%{opacity:.7}}
 
 /* Pie y páginas legales */
 .dw-pie{font-size:.95rem;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -348,25 +385,18 @@
 
 @media(hover:hover) and (pointer:fine){
   .dw-boton:hover{background:var(--ambar-claro)}
+  .dw-boton-2:hover{background:var(--verde-h)}
   .dw-cab nav a:hover,.dw-idioma a:not([aria-current]):hover,.dw-pie a:hover{text-decoration:underline;text-decoration-thickness:2px}
   .dw-menu-b:hover,.dw-menu a:hover{background:var(--panel)}
+  .dw-menu .dw-boton:hover{background:var(--ambar-claro)}
+  .dw-cab-apk:hover{background:var(--verde-h)}
   .dw-rapido:hover{background:var(--verde-h)}
   .dw-ruta a:hover{color:var(--menta)}
 }
 @media(max-width:900px){
   .dw-domo{justify-self:center}
 }
-@media(max-width:460px){.dw-faq p{padding-right:24px}}
-@media(min-width:1000px) and (max-width:1359px){
-  .dw-final-t>div{max-width:44vw}
-  .dw-final-v{inset:auto auto 0 16%;width:94%;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 18%);-webkit-mask-composite:source-in;mask-composite:intersect}
-}
-@media(max-width:999px){
-  .dw-final{background:var(--fondo)}
-  .dw-final-t{padding-block:80px clamp(310px,46vw,460px)}
-  .dw-final-v{inset:auto 0 0;width:100%;height:clamp(340px,52vw,520px);-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
-  .dw-final-v>*{object-position:86% 100%}
-}
+@media(max-width:460px){.dw-final-s b{flex-basis:100%}.dw-faq p{padding-right:24px}.dw-final-b .dw-boton{flex:1;gap:7px;padding:12px 10px;font-size:.95rem;white-space:nowrap}.dw-final-b .dw-ico{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){
   .dw-js .dw-clip:not(.fuera){display:none}
   .dw *,.dw ::before,.dw ::after{animation:none!important;transition-property:opacity,color,background-color!important}
