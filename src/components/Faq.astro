@@ -1,0 +1,9 @@
+---
+import Icono from './Icono.astro';
+import { textos } from '../i18n';
+const t = textos(Astro.currentLocale).preguntas;
+---
+<section class="tw:mx-auto tw:grid tw:max-w-[1440px] tw:gap-10 tw:px-[var(--pag)] tw:py-20 tw:md:py-32 tw:lg:grid-cols-[.8fr_1.2fr] tw:lg:gap-20" id="preguntas" aria-labelledby="faq-t">
+  <h2 id="faq-t" class="tw:self-start tw:lg:sticky tw:lg:top-32" data-entra>{t.titulo}</h2>
+  <div class="dw-faq">{t.lista.map(([q, a]) => <details name="dw-faq"><summary>{q}<Icono n="plus"/></summary><p>{a}</p></details>)}</div>
+</section>

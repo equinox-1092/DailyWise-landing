@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { PAGINAS } from '../../i18n';
+---
+<Layout pagina="privacidad" titulo="Privacy policy | DailyWise" descripcion="What happens with your data on this page and where the app stores your data." noindex>
+  <Header pagina="privacidad" />
+  <main id="contenido" class="dw-legal">
+    <h1>Privacy policy</h1>
+
+    <h2>In short</h2>
+    <ul>
+      <li>This page has no sign-up forms and does not ask for your email.</li>
+      <li>What you log in the app stays on your phone. We do not receive a copy.</li>
+      <li>We do not sell your data or use it for other companies’ advertising.</li>
+    </ul>
+
+    <h2>When you visit this page</h2>
+    <p>We do not use cookies, advertising or analytics tools. The service that hosts the page, Vercel, may record technical data such as your IP address, for security and to keep it running.</p>
+    <p>The amounts you type in “Can I afford it?” are worked out in your browser. They are not saved or sent.</p>
+
+    <h2>Inside the app</h2>
+    <p>The app is in development. This is how it is designed today:</p>
+    <ul>
+      <li>Your income, expenses, goals and receipt photos are stored only on your phone.</li>
+      <li>The account and password you create live there too. We cannot see or recover them.</li>
+      <li>If you lose your phone or delete the app without a backup, your data is lost.</li>
+      <li>You make the backups and the PDF or CSV exports, and choose where to keep them. If you send them to another app, that app’s rules apply.</li>
+      <li>You can delete all your data from the settings.</li>
+      <li>It does not connect to your bank or to your Yape or Plin accounts.</li>
+    </ul>
+    <p>When the app is released it will have its own policy, covering every permission it uses.</p>
+
+    <h2>Your rights</h2>
+    <p>We do not receive what you log in the app, so you view, correct and delete it from your phone.</p>
+    <p>Peru’s Law No. 29733, the Personal Data Protection Law, gives you the right to know, correct and delete your data, and to object to its use. If you believe it is not being respected, you can file a complaint with Peru’s National Authority for Personal Data Protection.</p>
+
+    <h2>Changes</h2>
+    <p>If we change something important, we will publish it here. See also the <a href={PAGINAS.terminos.en}>terms</a>.</p>
+    <p>Last updated: December 25, 2026.</p>
+  </main>
+  <Footer />
+</Layout>

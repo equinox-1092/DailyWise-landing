@@ -1,0 +1,48 @@
+---
+import '../styles/dw.css';
+import '../styles/tailwind.css';
+import { MUNDO, RECURSOS } from '../lib/rutas';
+import { idiomaDe, PAGINAS, type Pagina } from '../i18n';
+/** Con `pagina`, el buscador sabe cuál es la versión en el otro idioma. */
+interface Props { titulo: string; descripcion: string; pagina?: Pagina; noindex?: boolean; recorrido?: boolean }
+const { titulo, descripcion, pagina, noindex = false, recorrido = false } = Astro.props;
+const i = idiomaDe(Astro.currentLocale);
+const url = (r: string) => (Astro.site ? new URL(r, Astro.site).href : r);
+const og = url(`${RECURSOS}/og${i === 'en' ? '-en' : ''}.webp`);
+---
+<!doctype html>
+<html lang={i === 'en' ? 'en' : 'es-PE'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {pagina && (["es", "en"] as const).map((l) => <link rel="alternate" hreflang={l} href={url(PAGINAS[pagina][l])} />)}
+    {pagina && <link rel="alternate" hreflang="x-default" href={url(PAGINAS[pagina].es)} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${RECURSOS}/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#06302D" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={i === 'en' ? 'en_US' : 'es_PE'} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {recorrido && <link rel="preload" as="image" type="image/webp" fetchpriority="high" href={`${MUNDO}/0-hero-m.webp`} media="(max-width: 860px)" />}
+    {recorrido && <link rel="preload" as="image" type="image/webp" fetchpriority="high" href={`${MUNDO}/0-hero.webp`} media="(min-width: 861px)" />}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={`${RECURSOS}/fonts/poppins-latin-700-normal.woff2`} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={`${RECURSOS}/fonts/poppins-latin-400-normal.woff2`} />
+  </head>
+  <body style="margin:0;background:#06302D">
+    <div class="dw">
+      <script is:inline>document.currentScript.parentElement.classList.add('dw-js');</script>
+      <slot />
+    </div>
+    <script>import '../scripts/dw';</script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import { EJEMPLO, libre, presupuestoHoy, soles } from '../lib/ejemplo';
+import { textos } from '../i18n';
+// La cuenta que hace la app, paso a paso. Con el scroll cada paso baja el número grande (dw.ts); sin JavaScript se ve terminada.
+const t = textos(Astro.currentLocale).cuenta;
+const { disponible, ahorroPendiente, pagosFijos, colchon, dias } = EJEMPLO;
+const PASOS = [
+  [t.pasos[0], `− ${soles(ahorroPendiente)}`, disponible - ahorroPendiente],
+  [t.pasos[1], `− ${soles(pagosFijos)}`, disponible - ahorroPendiente - pagosFijos],
+  [t.pasos[2], `− ${soles(colchon)}`, libre],
+  [t.pasos[3], `÷ ${dias}`, presupuestoHoy],
+] as const;
+---
+<section class="dw-frase" aria-labelledby="tag-t">
+  <div class="dw-cuenta" data-cuenta={disponible}>
+    <div class="dw-cuenta-fijo">
+      <h2 id="tag-t">{t.tienes} <span class="dw-junto">{soles(disponible)}.</span> {t.pregunta}</h2>
+      <ol class="dw-cuenta-pasos">
+        {PASOS.map(([n, m, queda]) => <li class="on" data-queda={queda}><span>{n}</span><b class="dw-cifra">{m}</b></li>)}
+      </ol>
+      <p class="dw-cuenta-total">
+        <span class="dw-oculto">{t.total(soles(presupuestoHoy))}</span>
+        <span class="dw-cuenta-cifra on" data-total aria-hidden="true">{soles(presupuestoHoy)}</span>
+        <span class="dw-cuenta-hoy" data-hoy aria-hidden="true">{t.hoy}</span>
+      </p>
+      <p class="dw-pie-captura">{t.nota}</p>
+    </div>
+  </div>
+</section>

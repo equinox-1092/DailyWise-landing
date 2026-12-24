@@ -1,0 +1,9 @@
+---
+import * as mdi from '@mdi/js';
+interface Props { n: string; t?: number }
+const { n, t = 24 } = Astro.props;
+const clave = 'mdi' + n.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
+const d = (mdi as Record<string, string>)[clave];
+if (!d) throw new Error(`Icono inexistente: ${n}`);
+---
+<svg class="dw-ico" viewBox="0 0 24 24" width={t} height={t} aria-hidden="true" focusable="false"><path d={d} fill="currentColor"/></svg>

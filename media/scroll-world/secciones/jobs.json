@@ -1,0 +1,13 @@
+{
+  "imagenes": {
+    "privacidad-inicio": "1073b0e5-0e8a-4038-b26c-e9b494c112a4",
+    "privacidad-final": "e1431054-4436-4531-a833-73f38b947a09 (subida, imagen que ya usaba la landing)",
+    "cierre-inicio": "d6e44a65-3d5b-4557-b600-440aa04101d6",
+    "cierre-final": "3bcc34ba-502b-4231-9902-4b9426139dbd"
+  },
+  "videos": {
+    "modelo": "minimax_h3, 2K, 5 s",
+    "privacidad": "efe0e236-fb35-41b1-a3d0-b3f8b22d1cd3",
+    "cierre": "9ebbe752-e416-4e60-bb1d-3ae2c593c7fe"
+  }
+}

@@ -1,0 +1,17 @@
+/* Tailwind con prefijo tw:, sin preflight y sin capas: así no pisa los estilos base de dw.css. */
+@import "tailwindcss/theme.css" prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw) source(none);
+@source "../components";
+@source "../pages";
+
+@theme inline {
+  --color-*: initial;
+  --color-fondo: var(--fondo);
+  --color-panel: var(--panel);
+  --color-verde: var(--verde);
+  --color-menta: var(--menta);
+  --color-niebla: var(--niebla);
+  --color-tx: var(--tx);
+  --color-ambar: var(--ambar);
+  --font-mono: var(--m);
+}

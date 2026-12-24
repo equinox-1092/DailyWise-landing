@@ -1,0 +1,27 @@
+---
+import Captura from './Captura.astro';
+import Icono from './Icono.astro';
+import { textos } from '../i18n';
+const t = textos(Astro.currentLocale), m = t.momento;
+const ICONOS = ['chart-box-outline', 'backup-restore', 'file-export-outline', 'theme-light-dark'];
+---
+<section class="dw-momento" data-momento aria-labelledby="mom-t">
+  <div class="dw-mom-pista" data-pista>
+    <div class="dw-mom-fijo">
+      <h2 id="mom-t" class="dw-partido" data-partido><span>{m.titulo[0]}</span>{' '}<span>{m.titulo[1]}</span></h2>
+      <div class="dw-telefono" data-telefono>
+        <Captura nombre="inicio-claro" alt={m.alt}/>
+        <div class="dw-telefono-osc" data-oscuro><Captura nombre="inicio-oscuro" alt=""/></div>
+        <div class="dw-barra" data-barra>
+          <input type="range" min="0" max="100" step="any" value="50" aria-label={m.comparar} data-comparar data-valor={m.valor}/>
+          <div class="dw-barra-linea" aria-hidden="true"><i data-linea></i></div>
+          <div class="dw-barra-perilla" data-perilla aria-hidden="true"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </div>
+      <p class="dw-pie-captura" data-pie>{t.capturas}</p>
+    </div>
+  </div>
+  <ul class="dw-mom-lista">
+    {m.datos.map(([n, p], k) => <li data-dato><span class="tw:text-menta"><Icono n={ICONOS[k]} t={28}/></span><div><h3 class="tw:text-xl">{n}</h3><p class="tw:mt-1 tw:text-niebla">{p}</p></div></li>)}
+  </ul>
+</section>

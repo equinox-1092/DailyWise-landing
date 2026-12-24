@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import ScrollWorld from './ScrollWorld.astro';
+import Tagline from './Tagline.astro';
+import Funciones from './Funciones.astro';
+import Momento from './Momento.astro';
+import Demo from './Demo.astro';
+import Perfiles from './Perfiles.astro';
+import Privacidad from './Privacidad.astro';
+import Faq from './Faq.astro';
+import FinalCta from './FinalCta.astro';
+import Footer from './Footer.astro';
+import { textos } from '../i18n';
+const t = textos(Astro.currentLocale).meta;
+---
+<Layout recorrido pagina="inicio" titulo={t.titulo} descripcion={t.descripcion}>
+  <Header />
+  <main id="contenido">
+    <ScrollWorld /><Tagline /><Funciones /><Momento /><Demo /><Perfiles /><Privacidad /><Faq /><FinalCta />
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,8 @@
+---
+import { SECCIONES } from '../lib/rutas';
+/** Clip que se reproduce una sola vez al llegar a su sección. Debajo va la imagen final, que queda sola sin JavaScript, con movimiento reducido o si el video falla. */
+interface Props { nombre: string }
+const { nombre } = Astro.props;
+const base = `${SECCIONES}/${nombre}`;
+---
+<video class="dw-clip" data-clip={`${base}.mp4`} data-clip-m={`${base}-m.mp4`} poster={`${base}-inicio.webp`} muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>

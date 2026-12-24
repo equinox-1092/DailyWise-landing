@@ -1,0 +1,22 @@
+---
+import Marca from './Marca.astro';
+import { idiomaDe, PAGINAS, textos, type Pagina } from '../i18n';
+/** `pagina` dice dónde está la cabecera: fuera de la portada los enlaces vuelven a ella. */
+interface Props { pagina?: Pagina }
+const { pagina = 'inicio' } = Astro.props;
+const i = idiomaDe(Astro.currentLocale);
+const t = textos(i).cabecera;
+const inicio = pagina === 'inicio' ? '' : PAGINAS.inicio[i];
+const L = ['funciones', 'me-alcanza', 'privacidad', 'preguntas'].map((h, k) => [h, t.enlaces[k]]);
+---
+<a class="dw-saltar" href="#contenido">{t.saltar}</a>
+<header class="dw-cab">
+  <a class="dw-logo" href={inicio || '#inicio'} aria-label={t.inicio}><Marca t={34}/>DailyWise</a>
+  <nav aria-label={t.principal}>{L.map(([h, n]) => <a href={`${inicio}#${h}`}>{n}</a>)}</nav>
+  <div class="dw-idioma" role="group" aria-label={t.idioma}>
+    {([['es', 'ES, español'], ['en', 'EN, English']] as const).map(([l, n]) =>
+      <a href={PAGINAS[pagina][l]} lang={l} hreflang={l} aria-label={n} aria-current={l === i ? 'true' : undefined} data-idioma>{l.toUpperCase()}</a>)}
+  </div>
+  <button class="dw-menu-b" type="button" popovertarget="dw-menu" aria-label={t.menu}><i></i></button>
+  <nav class="dw-menu" id="dw-menu" popover aria-label={t.menu}>{L.map(([h, n]) => <a href={`${inicio}#${h}`}>{n}</a>)}</nav>
+</header>

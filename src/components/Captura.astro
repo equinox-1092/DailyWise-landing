@@ -1,0 +1,15 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+/**
+ * Captura real de la app. Busca public/capturas/<nombre>.webp al compilar;
+ * si todavía no existe muestra un marcador, nunca una pantalla inventada.
+ */
+interface Props { nombre: string; alt: string }
+const { nombre, alt } = Astro.props;
+const existe = fs.existsSync(path.join(process.cwd(), 'public', 'capturas', `${nombre}.webp`));
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/capturas/${nombre}.webp`;
+---
+<div class="dw-captura" data-modo={nombre.endsWith('claro') ? 'claro' : 'oscuro'}>
+  {existe ? <img src={src} alt={alt} width="390" height="844" draggable="false" loading="lazy" decoding="async"/> : <p><b>Captura pendiente</b>{alt}</p>}
+</div>

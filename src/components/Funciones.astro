@@ -1,0 +1,37 @@
+---
+import Monedas from './Monedas.astro';
+import { textos } from '../i18n';
+const t = textos(Astro.currentLocale);
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/capturas/uso`;
+// Monedas de la pila y captura final (la que se ve sin animación) de cada función.
+const B = [[3, 'a6'], [5, 'b2'], [7, 'c3'], [9, 'd4']] as const;
+// Capturas reales en orden de uso: archivo, momento (el entero es la función), cómo entra y dónde se toca antes (px de 1170 x 2532).
+const T: [string, number, 'corte' | 'funde' | 'sube', number?, number?][] = [
+  ['a0', 0, 'corte'], ['a1', .24, 'sube', 585, 828], ['a2', .38, 'corte', 580, 1713], ['a3', .5, 'corte', 580, 2199], ['a6', .66, 'funde', 585, 2364],
+  ['b0', 1, 'funde'], ['b1', 1.4, 'funde', 585, 960], ['b2', 1.7, 'funde'],
+  ['c0', 2, 'funde'], ['c1', 2.24, 'corte', 935, 1713], ['c2', 2.38, 'corte', 580, 1875], ['c3', 2.58, 'funde', 585, 2364],
+  ['d0', 3, 'funde'], ['d2', 3.26, 'funde', 940, 921], ['d3', 3.48, 'funde', 585, 1419], ['d4', 3.68, 'funde'],
+];
+---
+<section class="dw-uso" id="funciones" aria-labelledby="fun-t" data-uso>
+  <div class="dw-uso-fijo">
+    <h2 id="fun-t">{t.funciones.titulo}</h2>
+    <ul class="dw-uso-pasos">
+      {B.map(([n, c], i) => { const [titulo, p, alt] = t.funciones.pasos[i]; return <li class:list={[{ on: i === 0 }]} data-paso>
+        <img class="dw-uso-quieta" src={`${base}/${c}.webp`} alt={alt} width="702" height="1520" loading="lazy" decoding="async"/>
+        <h3>{titulo}</h3>
+        <div class="dw-uso-texto"><div><p>{p}</p>{n === 7 && <a class="dw-enlace" href="#me-alcanza">{t.funciones.probar}</a>}</div></div>
+      </li>; })}
+    </ul>
+    <div class="dw-uso-escena" aria-hidden="true">
+      {B.map(([n]) => <Monedas n={n}/>)}
+      <div class="dw-uso-tel" data-uso-tel>
+        <div class="dw-uso-pantalla">
+          {T.map(([f, s, e, x, y]) => <img src={`${base}/${f}.webp`} alt="" width="702" height="1520" draggable="false" loading="lazy" decoding="async" data-cuadro={s} data-entra-como={e} data-toque={x ? `${(x / 11.7).toFixed(2)} ${(y! / 25.32).toFixed(2)}` : undefined}/>)}
+          <span class="dw-uso-toque" data-dedo></span>
+        </div>
+      </div>
+    </div>
+    <p class="dw-pie-captura">{t.capturas}</p>
+  </div>
+</section>

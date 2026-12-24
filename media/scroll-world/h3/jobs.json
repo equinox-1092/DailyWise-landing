@@ -1,0 +1,14 @@
+{
+  "model": "minimax_h3", "resolution": "2K", "duration": 5, "aspect_ratio": "16:9",
+  "scenes": {
+    "0-hero": "3603161d-c3d9-46d2-8cf1-b61340337ffa", "1-ingreso": "9a7307f8-4428-431b-b3a3-ce957651d62c",
+    "2-presupuesto": "ae7a0f92-0ff0-4844-a65a-6a070d4e597e", "3-gasto": "8a54abdf-393f-4389-adb1-6917773a06c0",
+    "4-racha": "0c40a08b-211a-45cb-9018-bedcb0476dd6", "5-meta": "aeb9002d-81c7-4042-9c33-45b19674b11f",
+    "6-cierre": "a9a64d91-56e8-4a05-b97d-453cec085f92"
+  },
+  "clips": {
+    "clip-1": "ce937353-12d6-4edb-8175-b48e8715ef4e", "clip-2": "934f49b2-6422-4f5f-869a-84dc6373a5a6",
+    "clip-3": "b70f6d12-d965-4e41-9106-e08a156a6b80", "clip-4": "5488d390-0bea-41aa-b0ee-e916fbb410b5",
+    "clip-5": "113758fd-1e84-40d5-8d51-b1dfcf44dc26", "clip-6": "241a52b5-eedd-44e6-87b6-74d16a8977fb"
+  }
+}

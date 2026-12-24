@@ -1,0 +1,16 @@
+---
+import { Picture } from 'astro:assets';
+import Clip from './Clip.astro';
+import cupula from '../assets/perfiles/privacidad-960.webp';
+import { textos } from '../i18n';
+const t = textos(Astro.currentLocale).privacidad;
+---
+<section class="dw-privacidad" id="privacidad" aria-labelledby="pri-t">
+  <div class="tw:mx-auto tw:grid tw:max-w-[1440px] tw:items-center tw:gap-12 tw:px-[var(--pag)] tw:py-20 tw:md:py-28 tw:lg:grid-cols-[1.05fr_1fr] tw:lg:gap-24">
+    <div>
+      <h2 id="pri-t" data-entra>{t.titulo}</h2>
+      <ul class="tw:mt-10 tw:grid tw:gap-7">{t.puntos.map(([n, d], i) => <li data-entra style={`--i:${i}`}><h3 class="tw:text-2xl">{n}</h3><p class="tw:mt-1 tw:text-niebla">{d}</p></li>)}</ul>
+    </div>
+    <div class="dw-domo" data-entra><Picture src={cupula} alt={t.alt} widths={[480, 960]} sizes="(max-width: 1023px) 90vw, 560px" formats={['avif']} fallbackFormat="webp" loading="lazy" decoding="async"/><Clip nombre="privacidad"/></div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+{
+  "name": "dailywise-landing",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/red-hat-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "lenis": "1.3.32",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@mdi/js": "^7.4.47"
+  }
+}

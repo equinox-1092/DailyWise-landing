@@ -1,0 +1,6 @@
+---
+/** Pila de monedas: el motivo de la marca en toda la página. Decorativa. */
+interface Props { n: number; class?: string }
+const { n, class: clase } = Astro.props;
+---
+<span class:list={['dw-pila', clase]} aria-hidden="true">{Array.from({ length: n }, (_, i) => <i class={i === 0 ? 'a' : ['b', 'c', 'd'][(i * 5 + n) % 3]}></i>)}</span>

@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets';
+import fijo from '../assets/perfiles/fijo-960.webp';
+import variable from '../assets/perfiles/variable-960.webp';
+import gfijos from '../assets/perfiles/gfijos-960.webp';
+import gfluct from '../assets/perfiles/gfluct-960.webp';
+import { textos } from '../i18n';
+const t = textos(Astro.currentLocale).perfiles;
+const G = [
+  { id: 'gana', t: t.gana, c: [[fijo, t.fijo, '46% 50%'], [variable, t.variable, '50% 50%']] },
+  { id: 'gasta', t: t.gasta, c: [[gfijos, t.gfijos, '50% 50%'], [gfluct, t.gfluct, '55% 50%']] },
+] as const;
+---
+<section class="dw-perfiles" id="perfiles" aria-labelledby="per-t">
+  <div class="tw:mx-auto tw:max-w-[1440px] tw:px-[var(--pag)] tw:py-20 tw:md:py-28">
+    <h2 id="per-t" class="tw:max-w-[15ch]" data-entra>{t.titulo}</h2>
+    <div class="tw:mt-12 tw:grid tw:gap-14 tw:md:mt-16 tw:lg:grid-cols-2 tw:lg:gap-10">
+      {G.map((g, k) => <div class="dw-perfil" data-entra style={`--i:${k + 1}`}>
+        <fieldset>
+          <legend>{g.t}</legend>
+          <div class="dw-perfil-o">{g.c.map(([, [n]], i) => <label><input type="radio" name={`perfil-${g.id}`} value={i} checked={i === 0}/>{n}</label>)}</div>
+        </fieldset>
+        <div class="dw-perfil-v">{g.c.map(([img, [, , alt], pos], i) => <div data-op={i}><Picture src={img} alt={alt} widths={[480, 720, 960]} sizes="(max-width: 1023px) 90vw, 620px" formats={['avif']} fallbackFormat="webp" loading="lazy" decoding="async" style={`object-position:${pos}`}/></div>)}</div>
+        <div class="dw-perfil-t">{g.c.map(([, [, p]], i) => <p data-op={i}>{p}</p>)}</div>
+      </div>)}
+    </div>
+  </div>
+</section>

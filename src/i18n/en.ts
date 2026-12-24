@@ -1,0 +1,117 @@
+import type es from './es';
+
+/** Los nombres de las funciones son los que ya usa la app en inglés (src/app/shared/i18n/en.ts del proyecto DailyWise). */
+const en: typeof es = {
+  meta: {
+    titulo: 'DailyWise: take charge of your spending every day',
+    descripcion: 'The app that tells you how much you can spend today, rewards your saving streaks and adapts to your income. Your data stays on your phone.',
+  },
+  cabecera: {
+    saltar: 'Skip to content',
+    inicio: 'DailyWise, home',
+    principal: 'Main',
+    menu: 'Menu',
+    idioma: 'Language',
+    enlaces: ['Features', 'Can I afford it?', 'Privacy', 'Questions'],
+  },
+  recorrido: {
+    region: 'A tour of DailyWise',
+    ruta: 'Tour stops',
+    paradas: ['Home', 'Income', 'Budget', 'Expense', 'Streak', 'Goal', 'Week'],
+    titulo: 'Take charge of your spending',
+    sub: 'Spend calmly, save more.',
+    texto: 'DailyWise tells you how much you can spend today, rewards your saving streaks and adapts to your income, fixed or variable.',
+    boton: 'Try “Can I afford it?”',
+    notas: ['No cloud account', 'Works offline'],
+    ingreso: ['Your money comes in, fixed or variable', 'Add your salary, a commission or a side job. DailyWise only counts money you have already received.'],
+    presupuesto: ['Today you can spend', 'It has already set aside your savings, your bills and a cushion. What you see is what is left for today.', 'Sample amount'],
+    gasto: ['Log it in seconds', 'Type the amount, pick a category and save. It works for what you pay in cash, with Yape or with Plin.'],
+    racha: ['Your streak lights up', 'Every day within your limit counts, and so does every month. Spent nothing? Tap “I spent nothing today”. Went over? You get 2 shields a month.'],
+    meta: ['Your goal, with a name and a date', 'See how far you have come and when you would get there. Before you buy, “Can I afford it?” shows if it brings you closer or sets you back.'],
+    semana: ['Your week, made clear', 'A summary shows where you improved. You control the backup, and your data stays on your phone.'],
+  },
+  cuenta: {
+    tienes: 'You have',
+    pregunta: 'How much can you spend today?',
+    pasos: ['Your savings this month', 'The bills still to pay', 'A cushion for surprises', 'The days until your next payday'],
+    total: (monto) => `You have ${monto} left for today.`,
+    hoy: 'for today',
+    nota: 'Sample data, using the same math as the app.',
+  },
+  funciones: {
+    titulo: 'Every day you climb a step',
+    probar: 'Try it with an example',
+    pasos: [
+      ['Spend with peace of mind', 'Today’s budget already takes out your savings, your bills and a cushion.', 'Home screen after logging S/ 12.50 for food: S/ 32.50 left for today.'],
+      ['Keep the rhythm', 'A daily streak and a monthly one, with 2 shields a month. A day without buying anything? Tap “I spent nothing today”.', 'Streaks screen: 12 days in a row, the December calendar and today marked with no spending.'],
+      ['Decide before you buy', '“Can I afford it?” shows what would happen to your day, your streak and your goal.', 'Can I afford it? screen with S/ 35: you can afford it, S/ 10.00 would be left today and your streak stays alive.'],
+      ['Reach your goal', 'Give it a name. You will see your progress and an estimated date.', 'Goals screen: Laptop at 75%, with S/ 1,800.00 of S/ 2,400.00 and an estimated date of January 19, 2027.'],
+    ],
+  },
+  capturas: 'Screens from the app in development, in Spanish and with sample data.',
+  momento: {
+    titulo: ['All clear,', 'at a glance'],
+    alt: 'DailyWise home screen, half in light mode and half in dark mode: S/ 45.00 available today, a 12-day daily streak and a 2-month monthly streak.',
+    comparar: 'Compare light mode and dark mode',
+    valor: '% in light mode',
+    datos: [
+      ['Weekly summary', 'Your week next to the last one.'],
+      ['Backup', 'You decide when to make it and where to keep it.'],
+      ['Export to PDF and CSV', 'Take your transactions with you whenever you want.'],
+      ['Light and dark mode', 'Pick the one that is easier on your eyes.'],
+    ],
+  },
+  demo: {
+    titulo: 'Can I afford it?',
+    rueda: 'Can I afford',
+    cosas: ['lunch?', 'a movie?', 'new sneakers?', 'a bus ticket?', 'a new phone?'],
+    texto: 'Type what something costs and see what would happen. This is a trial with sample data: nothing is saved.',
+    campo: 'How much is it?',
+    error: 'Enter a valid amount, for example 35.50.',
+    ejemplos: 'Sample amounts',
+    rapidos: ['Lunch', 'Sneakers', 'Phone'],
+    contexto: (monto, dias, meta) => `In this example you can spend ${monto} today, your streak is ${dias} days and your ${meta} goal is at 70%.`,
+    racha: 'Your streak',
+    meta: (nombre) => `Your ${nombre} goal`,
+  },
+  perfiles: {
+    titulo: 'It adapts to how you earn and spend',
+    gana: 'How you earn',
+    gasta: 'How you spend',
+    fijo: ['Fixed income', 'It spreads your balance over the days left until your next payday.', 'Calendar with one day highlighted next to a stack of coins.'],
+    variable: ['Variable income', 'It sets aside part of every payment and never counts on money that has not arrived.', 'Stacks of coins of different heights.'],
+    gfijos: ['Fixed expenses', 'It reserves rent, power and internet before they are due.', 'Tray with a house, a light bulb and a router.'],
+    gfluct: ['Changing expenses', 'It adds a cushion for the odd weeks and recalculates every day.', 'A minibus, a basket, a coffee and a movie ticket floating.'],
+  },
+  privacidad: {
+    titulo: 'Your data is yours',
+    puntos: [
+      ['It is stored on your phone', 'No cloud accounts and no servers of ours.'],
+      ['It works offline', 'Log and check wherever you are.'],
+      ['You control the backup', 'You make the copy and decide where to keep it.'],
+      ['It never asks for bank passwords', 'It does not connect to your Yape or Plin accounts either.'],
+    ],
+    alt: 'Phone protected under a glass dome, with a padlock.',
+  },
+  preguntas: {
+    titulo: 'Frequently asked questions',
+    lista: [
+      ['How is it different from other expense apps?', 'It does more than list what you already spent: it tells you how much you can spend today, and every day you stick to it adds to your streak.'],
+      ['Do I have to log every expense?', 'Yes, for now you add them yourself: amount, category and save. If you spent nothing, just tap “I spent nothing today”. Automatic payment detection is coming soon, on Android only.'],
+      ['Where is my data stored?', 'On your phone. You do not create a cloud account, and you decide when to make a backup and where to keep it.'],
+      ['Does it work if I earn a different amount each month?', 'Yes. It only uses the money you have already received, never the money you expect.'],
+      ['When does it come out?', 'The app is in development and has no date yet. It will be on Google Play and the App Store.'],
+    ],
+  },
+  cierre: {
+    titulo: 'Light your first streak',
+    texto: 'DailyWise is in development and has no release date yet.',
+    tiendas: 'Coming soon to',
+  },
+  pie: {
+    privacidad: 'Privacy policy',
+    terminos: 'Terms',
+    marcas: 'Yape and Plin are trademarks of their respective owners. DailyWise is not affiliated with them.',
+  },
+};
+export default en;

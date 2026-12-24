@@ -1,0 +1,36 @@
+---
+import Icono from './Icono.astro';
+import { EJEMPLO, meAlcanza, presupuestoHoy, soles } from '../lib/ejemplo';
+import { idiomaDe, textos } from '../i18n';
+const i = idiomaDe(Astro.currentLocale), t = textos(i).demo;
+const r = meAlcanza(3500, i);
+---
+<section class="dw-demo tw:bg-panel" id="me-alcanza" aria-labelledby="demo-t">
+  <h2 id="demo-t" class="dw-rueda">
+    <span class="dw-oculto">{t.titulo}</span>
+    <span aria-hidden="true">{t.rueda}</span>
+    <span class="dw-rueda-v" aria-hidden="true"><span data-rueda>{t.cosas.map((c, k) => <span class:list={{ on: k === 0 }}>{c}</span>)}</span></span>
+  </h2>
+  <div class="tw:mx-auto tw:grid tw:max-w-[1440px] tw:gap-12 tw:px-[var(--pag)] tw:pt-6 tw:pb-20 tw:md:pb-32 tw:lg:grid-cols-2 tw:lg:gap-24">
+    <div>
+      <p class="tw:max-w-[44ch] tw:text-lg tw:text-niebla">{t.texto}</p>
+      <form class="tw:mt-10" data-demo novalidate>
+        <label class="dw-rotulo" for="dw-monto">{t.campo}</label>
+        <div class="dw-monto"><span aria-hidden="true">S/</span><input id="dw-monto" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="35.00" maxlength="12" aria-describedby="dw-monto-e"/></div>
+        <p id="dw-monto-e" class="dw-error" data-texto={t.error} role="alert"></p>
+        <div class="tw:mt-1 tw:flex tw:flex-wrap tw:gap-3" role="group" aria-label={t.ejemplos}>
+          {['20', '120', '700'].map((m, k) => <button class="dw-rapido" type="button" data-monto={m}>{t.rapidos[k]}<b class="dw-cifra">S/ {m}</b></button>)}
+        </div>
+      </form>
+      <p class="tw:mt-7 tw:max-w-[46ch] tw:text-niebla">{t.contexto(soles(presupuestoHoy), EJEMPLO.racha, EJEMPLO.meta.nombre)}</p>
+    </div>
+    <div class="dw-res" data-res data-luz={r.luz} role="status" aria-atomic="true">
+      <p class="dw-veredicto"><span class="v"><Icono n="check-circle-outline" t={32}/></span><span class="a"><Icono n="alert-outline" t={32}/></span><span class="r"><Icono n="close-circle-outline" t={32}/></span><b data-r="titulo">{r.titulo}</b></p>
+      <dl>
+        <div><dt><Icono n="calendar-today-outline"/><span data-r="hoyTitulo">{r.hoyTitulo}</span></dt><dd><b class="dw-cifra" data-r="hoy">{r.hoy}</b><small data-r="manana">{r.manana}</small></dd></div>
+        <div><dt><Icono n="fire"/>{t.racha}</dt><dd data-r="racha">{r.racha}</dd></div>
+        <div><dt><Icono n="flag-outline"/>{t.meta(EJEMPLO.meta.nombre)}</dt><dd data-r="meta">{r.meta}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

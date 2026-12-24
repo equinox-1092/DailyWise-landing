@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { PAGINAS } from '../i18n';
+---
+<Layout titulo="Página no encontrada | DailyWise" descripcion="Esta página no existe." noindex>
+  <Header />
+  <main id="contenido" class="dw-legal">
+    <h1>Esta página no existe</h1>
+    <p class="tw:mt-6 tw:text-lg tw:text-niebla">Puede que el enlace haya cambiado.</p>
+    <p class="tw:mt-2 tw:text-lg tw:text-niebla" lang="en">This page does not exist. The link may have changed.</p>
+    <p class="tw:mt-8 tw:flex tw:flex-wrap tw:gap-3"><a class="dw-boton" href={PAGINAS.inicio.es}>Volver al inicio</a><a class="dw-boton" href={PAGINAS.inicio.en} lang="en" hreflang="en">Back to home</a></p>
+  </main>
+  <Footer />
+</Layout>

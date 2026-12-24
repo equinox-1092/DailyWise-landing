@@ -1,0 +1,117 @@
+/** Textos de la portada, la cabecera y el pie. `en.ts` tiene la misma forma: si falta un texto, TypeScript avisa. */
+const es = {
+  meta: {
+    titulo: 'DailyWise: domina tus gastos cada día',
+    descripcion: 'La app que te dice cuánto puedes gastar hoy, premia tus rachas de ahorro y se adapta a tus ingresos. Tus datos quedan en tu teléfono.',
+  },
+  cabecera: {
+    saltar: 'Saltar al contenido',
+    inicio: 'DailyWise, inicio',
+    principal: 'Principal',
+    menu: 'Menú',
+    idioma: 'Idioma',
+    enlaces: ['Funciones', '¿Me alcanza?', 'Privacidad', 'Preguntas'],
+  },
+  recorrido: {
+    region: 'Recorrido por DailyWise',
+    ruta: 'Paradas del recorrido',
+    paradas: ['Inicio', 'Ingreso', 'Presupuesto', 'Gasto', 'Racha', 'Meta', 'Semana'],
+    titulo: 'Domina tus gastos cada día',
+    sub: 'Gasta con calma, ahorra más.',
+    texto: 'DailyWise te dice cuánto puedes gastar hoy, premia tus rachas de ahorro y se adapta a tus ingresos, sean fijos o variables.',
+    boton: 'Prueba “¿Me alcanza?”',
+    notas: ['Sin cuentas en la nube', 'Funciona sin internet'],
+    ingreso: ['Llega tu dinero, fijo o variable', 'Registra tu sueldo, una comisión o un trabajo extra. DailyWise cuenta solo el dinero que ya recibiste.'],
+    presupuesto: ['Hoy puedes gastar', 'Ya apartó tu ahorro, tus pagos fijos y un colchón. Lo que ves es lo que queda para hoy.', 'Monto de ejemplo'],
+    gasto: ['Regístralo en segundos', 'Escribe el monto, elige la categoría y guarda. Sirve para lo que pagas en efectivo, con Yape o con Plin.'],
+    racha: ['Tu racha se enciende', 'Cada día dentro de tu límite suma, y cada mes también. ¿No gastaste? Marca “Hoy no gasté”. ¿Te pasaste? Tienes 2 protectores al mes.'],
+    meta: ['Tu meta, con nombre y fecha', 'Mira cuánto avanzaste y cuándo llegarías. Antes de una compra, “¿Me alcanza?” te muestra si te acerca o te aleja.'],
+    semana: ['Tu semana, clara', 'Un resumen te muestra en qué mejoraste. El respaldo lo controlas tú y tus datos se quedan en tu teléfono.'],
+  },
+  cuenta: {
+    tienes: 'Tienes',
+    pregunta: '¿Cuánto puedes gastar hoy?',
+    pasos: ['Tu ahorro del mes', 'Los pagos fijos que faltan', 'Un colchón para imprevistos', 'Los días hasta tu próximo pago'],
+    total: (monto: string) => `Te quedan ${monto} para hoy.`,
+    hoy: 'para hoy',
+    nota: 'Datos de ejemplo, con la misma cuenta que hace la app.',
+  },
+  funciones: {
+    titulo: 'Cada día subes un escalón',
+    probar: 'Pruébalo con un ejemplo',
+    // Título, texto y descripción de la captura final.
+    pasos: [
+      ['Gasta tranquilo', 'Tu presupuesto de hoy ya descuenta tu ahorro, tus pagos fijos y un colchón.', 'Pantalla Inicio después de registrar S/ 12.50 en Comida: quedan S/ 32.50 para hoy.'],
+      ['Mantén el ritmo', 'Una racha diaria y otra mensual, con 2 protectores al mes. ¿Un día sin compras? Marca “Hoy no gasté”.', 'Pantalla Rachas: 12 días seguidos, calendario de diciembre y el día de hoy marcado sin gastos.'],
+      ['Decide antes de comprar', '“¿Me alcanza?” muestra qué pasaría con tu día, tu racha y tu meta.', 'Pantalla ¿Me alcanza? con S/ 35: sí te alcanza, hoy te quedarían S/ 10.00 y tu racha sigue.'],
+      ['Llega a tu meta', 'Ponle nombre. Verás tu avance y una fecha estimada.', 'Pantalla Metas: Laptop al 75 %, con S/ 1,800.00 de S/ 2,400.00 y fecha estimada 19/01/2027.'],
+    ],
+  },
+  capturas: 'Capturas de la app en desarrollo, con datos de ejemplo.',
+  momento: {
+    titulo: ['Todo claro,', 'de un vistazo'],
+    alt: 'Pantalla Inicio de DailyWise, mitad en modo claro y mitad en modo oscuro: disponible hoy S/ 45.00, racha diaria de 12 días y racha mensual de 2 meses.',
+    comparar: 'Comparar el modo claro y el modo oscuro',
+    valor: '% en modo claro',
+    datos: [
+      ['Resumen semanal', 'Tu semana frente a la anterior.'],
+      ['Respaldo', 'Tú decides cuándo hacerlo y dónde guardarlo.'],
+      ['Exporta a PDF y CSV', 'Llévate tus movimientos cuando quieras.'],
+      ['Modo claro y oscuro', 'Elige el que te resulte más cómodo.'],
+    ],
+  },
+  demo: {
+    titulo: '¿Me alcanza?',
+    rueda: '¿Me alcanza para',
+    cosas: ['un almuerzo?', 'el cine?', 'unas zapatillas?', 'un pasaje?', 'un celular?'],
+    texto: 'Escribe cuánto cuesta algo y mira qué pasaría. Es una prueba con datos de ejemplo: no se guarda nada.',
+    campo: '¿Cuánto cuesta?',
+    error: 'Escribe un monto válido, por ejemplo 35.50.',
+    ejemplos: 'Montos de ejemplo',
+    rapidos: ['Almuerzo', 'Zapatillas', 'Celular'],
+    contexto: (monto: string, dias: number, meta: string) => `En este ejemplo, hoy puedes gastar ${monto}, tu racha es de ${dias} días y tu meta ${meta} va al 70 %.`,
+    racha: 'Tu racha',
+    meta: (nombre: string) => `Tu meta ${nombre}`,
+  },
+  perfiles: {
+    titulo: 'Se adapta a cómo ganas y gastas',
+    gana: 'Cómo ganas',
+    gasta: 'Cómo gastas',
+    // Nombre, texto y descripción de la imagen.
+    fijo: ['Ingreso fijo', 'Reparte tu saldo entre los días que faltan para tu próximo pago.', 'Calendario con un día resaltado junto a una pila de monedas.'],
+    variable: ['Ingreso variable', 'Aparta una parte de cada ingreso y nunca cuenta con dinero que todavía no llega.', 'Pilas de monedas de distintas alturas.'],
+    gfijos: ['Gastos fijos', 'Reserva alquiler, luz e internet antes de que venzan.', 'Bandeja con una casa, un foco y un router.'],
+    gfluct: ['Gastos fluctuantes', 'Suma un colchón para las semanas distintas y recalcula cada día.', 'Combi, canasta, café y entrada de cine flotando.'],
+  },
+  privacidad: {
+    titulo: 'Tus datos, tuyos',
+    puntos: [
+      ['Se guardan en tu teléfono', 'Sin cuentas en la nube ni servidores nuestros.'],
+      ['Funciona sin internet', 'Registra y revisa donde estés.'],
+      ['El respaldo lo controlas tú', 'Creas la copia y decides dónde guardarla.'],
+      ['No pide claves de tu banco', 'Tampoco se conecta a tus cuentas de Yape o Plin.'],
+    ],
+    alt: 'Teléfono protegido bajo una cúpula de vidrio, con un candado.',
+  },
+  preguntas: {
+    titulo: 'Preguntas frecuentes',
+    lista: [
+      ['¿En qué se diferencia de otras apps de gastos?', 'No se queda en listar lo que ya gastaste: te dice cuánto puedes gastar hoy, y cada día que cumples suma a tu racha.'],
+      ['¿Tengo que anotar cada gasto?', 'Sí, por ahora los registras tú: monto, categoría y guardar. Si no gastaste, basta con marcar “Hoy no gasté”. La detección automática de pagos llegará próximamente, solo en Android.'],
+      ['¿Dónde se guardan mis datos?', 'En tu teléfono. No creas una cuenta en la nube, y tú decides cuándo hacer un respaldo y dónde guardarlo.'],
+      ['¿Sirve si gano distinto cada mes?', 'Sí. El cálculo usa solo el dinero que ya recibiste, nunca el que esperas recibir.'],
+      ['¿Cuándo sale?', 'La app está en desarrollo y aún no tiene fecha. Saldrá en Google Play y App Store.'],
+    ],
+  },
+  cierre: {
+    titulo: 'Enciende tu primera racha',
+    texto: 'DailyWise está en desarrollo y aún no tiene fecha de salida.',
+    tiendas: 'Próximamente en',
+  },
+  pie: {
+    privacidad: 'Política de privacidad',
+    terminos: 'Términos',
+    marcas: 'Yape y Plin son marcas de sus respectivos titulares. DailyWise no está afiliada a ellas.',
+  },
+};
+export default es;

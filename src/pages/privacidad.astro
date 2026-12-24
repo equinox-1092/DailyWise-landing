@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { PAGINAS } from '../i18n';
+---
+<Layout pagina="privacidad" titulo="Política de privacidad | DailyWise" descripcion="Qué pasa con tus datos en esta página y dónde se guardan los datos de la app." noindex>
+  <Header pagina="privacidad" />
+  <main id="contenido" class="dw-legal">
+    <h1>Política de privacidad</h1>
+
+    <h2>En resumen</h2>
+    <ul>
+      <li>Esta página no tiene formularios de registro ni te pide tu correo.</li>
+      <li>Lo que registras en la app se queda en tu teléfono. No recibimos una copia.</li>
+      <li>No vendemos tus datos ni los usamos para publicidad de otras empresas.</li>
+    </ul>
+
+    <h2>Al visitar esta página</h2>
+    <p>No usamos cookies, publicidad ni herramientas de medición. El servicio que aloja la página, Vercel, puede registrar datos técnicos como tu dirección IP, por seguridad y funcionamiento.</p>
+    <p>Los montos que escribes en “¿Me alcanza?” se calculan en tu navegador. No se guardan ni se envían.</p>
+
+    <h2>Dentro de la app</h2>
+    <p>La app está en desarrollo. Así está diseñada hoy:</p>
+    <ul>
+      <li>Tus ingresos, gastos, metas y fotos de recibos se guardan solo en tu teléfono.</li>
+      <li>La cuenta y la contraseña que creas también viven ahí. No podemos verlas ni recuperarlas.</li>
+      <li>Si pierdes el teléfono o borras la app sin un respaldo, tus datos se pierden.</li>
+      <li>Tú creas los respaldos y las exportaciones a PDF o CSV, y eliges dónde guardarlos. Si los envías a otra app, se aplican las reglas de esa app.</li>
+      <li>Puedes borrar todos tus datos desde los ajustes.</li>
+      <li>No se conecta a tu banco ni a tus cuentas de Yape o Plin.</li>
+    </ul>
+    <p>Cuando la app se publique tendrá su propia política, con cada permiso que use.</p>
+
+    <h2>Tus derechos</h2>
+    <p>No recibimos lo que registras en la app, así que tú lo ves, lo corriges y lo borras desde tu teléfono.</p>
+    <p>La Ley N.º 29733, Ley de Protección de Datos Personales, te da derecho a conocer, corregir y borrar tus datos, y a oponerte a su uso. Si crees que no se respeta, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales del Perú.</p>
+
+    <h2>Cambios</h2>
+    <p>Si cambiamos algo importante, lo publicaremos aquí. Mira también los <a href={PAGINAS.terminos.es}>términos</a>.</p>
+    <p>Última actualización: 25/12/2026.</p>
+  </main>
+  <Footer />
+</Layout>
