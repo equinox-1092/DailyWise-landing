@@ -137,7 +137,8 @@ if (!quieto) {
   /* Funciones: cada captura entra en su momento `s`; justo antes, un punto marca dónde se toca. Entre funciones el teléfono gira. */
   const uso = $('[data-uso]');
   if (uso) {
-    const cabe = matchMedia('(min-height: 640px)'), pasos = $$('[data-paso]', uso), equipo = $('[data-uso-tel]', uso)!, dedo = $('[data-dedo]', uso)!;
+    // Las barras del navegador pueden dejar un celular en unos 550 px de alto: el límite tiene que quedar por debajo.
+    const cabe = matchMedia('(min-height: 480px)'), pasos = $$('[data-paso]', uso), equipo = $('[data-uso-tel]', uso)!, dedo = $('[data-dedo]', uso)!;
     const cuadros = $$('[data-cuadro]', uso).map((el) => ({ el, s: +el.dataset.cuadro!, como: el.dataset.entraComo, toque: el.dataset.toque?.split(' ') }));
     const monedas = $$('.dw-pila', uso).flatMap((pila, k) => [...pila.children].reverse().map((el, j, t) => ({ el, s: k + (j / t.length) * 0.75 })));
     const ajustar = () => uso.classList.toggle('pin', cabe.matches);
@@ -203,7 +204,7 @@ if (!quieto) {
   const encender = $('[data-encender]');
   if (encender) {
     const textoFin = $('.dw-final-t', encender)!, capa = $('.dw-final-v', encender)!, luz = $('.dw-final-luz', encender)!, v = $<HTMLVideoElement>('video', encender)!;
-    const alto = matchMedia('(min-height: 560px)'), vertical = matchMedia('(max-aspect-ratio: 1/1)');
+    const alto = matchMedia('(min-height: 480px)'), vertical = matchMedia('(max-aspect-ratio: 1/1)');
     let pedida = '', fallo = false, t = 0;
     const base = () => `${v.dataset.torre}${vertical.matches ? '-m' : matchMedia(GRANDE).matches ? '-2k' : ''}`;
     // Nunca se pide otro cuadro mientras se resuelve el anterior: al terminar, va directo al último pedido.
@@ -223,10 +224,11 @@ if (!quieto) {
       encender.style.removeProperty('--alto');
       if (vertical.matches) {
         const a = Math.min(0.76 * h, 1.78 * innerWidth, (1.04 * h - texto - 14) / 0.59);
-        cabe = a >= 0.48 * h;
+        cabe = a >= 0.42 * h;
         if (cabe) encender.style.setProperty('--alto', `${Math.round(a)}px`);
       }
       encender.classList.toggle('pin', !fallo && alto.matches && cabe);
+      encender.classList.toggle('anima', !fallo);
     };
     const cargar = () => {
       if (pedida === base()) return;
@@ -251,7 +253,13 @@ if (!quieto) {
     // En el celular la barra del navegador cambia el alto al desplazarse: ahí no se recalcula, para que nada salte.
     addEventListener('resize', () => { if (ancho !== innerWidth || !matchMedia('(pointer: coarse)').matches) { ancho = innerWidth; ajustar(); } });
     document.fonts.ready.then(ajustar);
-    escena(() => tope(-encender.getBoundingClientRect().top / (encender.offsetHeight - innerHeight || 1)), (p) => {
+    // Fija: avanza con la sección. Si no cabe fija: avanza mientras la torre entra en pantalla.
+    const avance = () => {
+      if (encender.classList.contains('pin')) return tope(-encender.getBoundingClientRect().top / (encender.offsetHeight - innerHeight || 1));
+      const c = capa.getBoundingClientRect();
+      return tope((innerHeight - c.top) / Math.min(c.height * 1.1, innerHeight));
+    };
+    escena(avance, (p) => {
       t = tope((p - 0.03) / 0.8) * 0.995;
       buscar();
       luz.style.opacity = `${suave(p, 0.7, 0.84)}`;

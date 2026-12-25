@@ -226,6 +226,16 @@
   .pin .dw-uso-escena{gap:clamp(12px,1.7vw,34px)}
   .dw-uso.pin .dw-pie-captura{grid-area:3/2}
 }
+/* Celular: todo se mide con el alto pequeño (svh), para que quepa con las barras del navegador a la vista. */
+@media(max-width:600px){
+  .dw-uso{--tel:max(160px,calc(89svh - 296px))}
+  .pin .dw-uso-fijo{gap:8px;padding:84px 0 12px}
+  .dw-uso.pin h2{font-size:clamp(1.6rem,min(10vw,5svh),2.6rem)}
+  .pin .dw-uso-pasos{height:134px}
+  .pin .dw-uso-pasos li{gap:4px}
+  .dw-uso.pin h3{font-size:1.25rem}
+  .pin .dw-uso-texto p{font-size:.95rem;line-height:1.45}
+}
 .dw-enlace{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--menta)}
 .dw-captura{aspect-ratio:390/844;padding:clamp(5px,.6vw,8px);border-radius:9.5%/4.4%;background:#021A18;box-shadow:inset 0 0 0 1px var(--linea);overflow:hidden}
 .dw-pie-captura{color:var(--niebla)}
@@ -349,7 +359,7 @@
 .dw-final-v{position:absolute;inset:0}
 .dw-final-v :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:74% 60%}
 .dw-final-v video{visibility:hidden}
-.pin .dw-final-v video{visibility:visible}
+.anima .dw-final-v video{visibility:visible}
 .dw-final-luz{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 74% 24%,rgb(245 158 11/.2),rgb(245 158 11/.07) 24%,rgb(245 158 11/0) 52%)}
 .dw-final-t{position:relative;width:100%;max-width:var(--caja);margin-inline:auto;padding:112px var(--pag) 56px}
 .dw-final-t>*{max-width:min(44vw,640px)}
@@ -363,16 +373,17 @@
   .dw-final-fijo{align-items:flex-start;min-height:0;padding-bottom:min(118vw,620px)}
   .pin>.dw-final-fijo{padding-bottom:0}
   .dw-final-t{padding-block:84px 0}
+  .dw-final-p{font-size:clamp(1rem,2.7svh,1.125rem)}
   .dw-final-t>*{max-width:34rem}
-  .dw-final h2{max-width:none;font-size:clamp(2.1rem,min(10.6vw,6svh),5rem)}
+  .dw-final h2{max-width:none;font-size:clamp(1.8rem,min(10.6vw,5.6svh),5rem)}
   /* La torre ocupa la parte baja y detrás del texto las monedas quedan tenues; los bordes se funden con el fondo cuando la pantalla es más ancha que el video. */
   .dw-final-v{--masc:linear-gradient(transparent,rgb(0 0 0/.16) 12%,rgb(0 0 0/.16) 27%,#000 40%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);inset:auto 0 -4svh;width:min(100%,var(--alto)*.5625);height:var(--alto);margin-inline:auto;-webkit-mask-image:var(--masc);mask-image:var(--masc);-webkit-mask-composite:source-in;mask-composite:intersect}
   .dw-final-v :is(img,video){object-position:50% 100%}
   .dw-final-luz{background:radial-gradient(circle at 50% 41%,rgb(245 158 11/.18),rgb(245 158 11/.06) 26%,rgb(245 158 11/0) 56%)}
 }
 /* La llama ya encendida sigue viva: su luz tiembla. */
-@media(prefers-reduced-motion:no-preference){.pin .dw-final-v.viva::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 74% 24%,rgb(255 181 52/.16),rgb(255 181 52/0) 20%);animation:dw-llama 2.6s ease-in-out infinite}}
-@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){.pin .dw-final-v.viva::after{background:radial-gradient(circle at 50% 41%,rgb(255 181 52/.16),rgb(255 181 52/0) 26%)}}
+@media(prefers-reduced-motion:no-preference){.anima .dw-final-v.viva::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 74% 24%,rgb(255 181 52/.16),rgb(255 181 52/0) 20%);animation:dw-llama 2.6s ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){.anima .dw-final-v.viva::after{background:radial-gradient(circle at 50% 41%,rgb(255 181 52/.16),rgb(255 181 52/0) 26%)}}
 @keyframes dw-llama{0%,100%{opacity:.5}18%{opacity:.9}37%{opacity:.6}58%{opacity:1}79%{opacity:.7}}
 
 /* Pie y páginas legales */
@@ -396,6 +407,7 @@
 @media(max-width:900px){
   .dw-domo{justify-self:center}
 }
+@media(max-width:389px){.dw-final .dw-final-b .dw-boton{gap:5px;padding-inline:6px;font-size:.875rem}}
 @media(max-width:460px){.dw-final-s b{flex-basis:100%}.dw-faq p{padding-right:24px}.dw-final-b .dw-boton{flex:1;gap:7px;padding:12px 10px;font-size:.95rem;white-space:nowrap}.dw-final-b .dw-ico{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){
   .dw-js .dw-clip:not(.fuera){display:none}
