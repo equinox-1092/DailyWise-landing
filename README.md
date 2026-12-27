@@ -49,10 +49,18 @@ Abre <http://localhost:4321/>. La versión en inglés está en <http://localhost
 | Los textos de la portada, en ambos idiomas | [`src/i18n/es.ts`](src/i18n/es.ts) y [`src/i18n/en.ts`](src/i18n/en.ts) |
 | Las respuestas de “¿Me alcanza?” | [`src/i18n/alcanza.ts`](src/i18n/alcanza.ts) |
 | Los datos de ejemplo y sus reglas | [`src/lib/ejemplo.ts`](src/lib/ejemplo.ts) |
-| Las paradas, los clips y el encuadre | [`src/lib/recorrido.ts`](src/lib/recorrido.ts) |
+| Las paradas del inicio: captura, color y orden | [`src/components/Hero.astro`](src/components/Hero.astro). Para la parada Ingreso basta con agregar `public/capturas/ingreso.webp` |
+| La animación de carga (al abrir o recargar) | [`src/components/Carga.astro`](src/components/Carga.astro) |
+| La forma de las olas del inicio | [`src/lib/ondas.ts`](src/lib/ondas.ts) |
+| Los textos de Términos y Privacidad | `src/pages/` (`terminos`, `privacidad`, `en/terms`, `en/privacy`) |
+| El diseño de esas páginas | [`src/components/Legal.astro`](src/components/Legal.astro) |
+| La mirada, la flotación y los gestos de la llama | [`src/scripts/wise.ts`](src/scripts/wise.ts) y [`wise-pose.ts`](src/scripts/wise-pose.ts) |
+| Las pilas de monedas entre secciones | [`src/components/Ahorro.astro`](src/components/Ahorro.astro) |
+| El giro del teléfono 3D y las monedas | [`src/scripts/telefono3d.ts`](src/scripts/telefono3d.ts) |
+| La portada alternativa con Wise, en `/wise`. Su lista de espera es una demostración y no guarda correos | [`src/pages/wise.astro`](src/pages/wise.astro). Su historia de cuatro pasos, en [`src/components/Historia.astro`](src/components/Historia.astro) |
 | Privacidad y términos | [`src/pages/`](src/pages) y [`src/pages/en/`](src/pages/en), un archivo por idioma |
 | El APK que se descarga | `app/app-release.apk`, y su versión en [`src/lib/apk.ts`](src/lib/apk.ts) |
-| Colores y estilos | [`src/styles/dw.css`](src/styles/dw.css) |
+| Colores y estilos | [`src/styles/dw.css`](src/styles/dw.css) y, para el inicio, [`src/styles/hero.css`](src/styles/hero.css) |
 
 > [!IMPORTANT]
 > Las dos versiones de cada página deben tener la misma estructura. Si agregas un párrafo o una sección en un idioma, agrégalo en el otro. Si no coinciden, el selector abre la otra página y se pierde la posición.
@@ -63,21 +71,22 @@ Abre <http://localhost:4321/>. La versión en inglés está en <http://localhost
 src/
 ├── components/   Secciones de la portada, cabecera y pie
 ├── i18n/         Textos y rutas de cada idioma
-├── lib/          Paradas del recorrido y datos de ejemplo
+├── lib/          Datos de ejemplo, APK y rutas
 ├── pages/        Rutas: español en / e inglés en /en/
-├── scripts/      Motor del recorrido e interacciones
-└── styles/       dw.css (dentro de .dw) y Tailwind con prefijo tw:
+├── scripts/      Teléfono 3D, historia con scroll e interacciones
+└── styles/       dw.css y hero.css (dentro de .dw) y Tailwind con prefijo tw:
 public/
-├── video/        Clips en 1080p; -2k para pantallas grandes, -m para celular
-├── world/        Imagen fija y pantalla de la app de cada parada
+├── video/        Clips del recorrido anterior; la portada ya no los usa
+├── world/        Imágenes del recorrido anterior; las usa este README
 ├── capturas/     Capturas reales de la app 1.6.2, con datos de ejemplo
-└── secciones/    Videos de Privacidad y del cierre
+├── wise/         Clips de Wise, para el cierre y para /wise; -m para celular
+└── secciones/    Videos de Privacidad
 app/              APK de Android que se descarga desde la página
 media/            Escenas originales, clips en 2K y prompts
 scripts/          pantallas.py, que coloca las capturas en el teléfono 3D
 ```
 
-El motor [`scroll-world.js`](src/scripts/scroll-world.js) es una adaptación de la skill scroll-world. La cabecera del archivo lista los cambios.
+El recorrido en video anterior (`ScrollWorld.astro`, `recorrido.ts` y [`scroll-world.js`](src/scripts/scroll-world.js)) quedó fuera de la portada. Sus archivos siguen en el repositorio.
 
 ## Mantenimiento
 

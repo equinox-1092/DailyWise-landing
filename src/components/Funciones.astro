@@ -1,10 +1,11 @@
 ---
+import Ahorro from './Ahorro.astro';
 import Monedas from './Monedas.astro';
 import { textos } from '../i18n';
 const t = textos(Astro.currentLocale);
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/capturas/uso`;
-// Monedas de la pila y captura final (la que se ve sin animación) de cada función.
-const B = [[3, 'a6'], [5, 'b2'], [7, 'c3'], [9, 'd4']] as const;
+// Monedas de la pila, captura final (la que se ve sin animación), altura en % donde descansa la cámara y color de la escena.
+const B = [[3, 'a6', 24, 'verde'], [5, 'b2', 40, 'ambar'], [7, 'c3', 30, 'profundo'], [9, 'd4', 30, 'turquesa']] as const;
 // Capturas reales en orden de uso: archivo, momento (el entero es la función), cómo entra y dónde se toca antes (px de 1170 x 2532).
 const T: [string, number, 'corte' | 'funde' | 'sube', number?, number?][] = [
   ['a0', 0, 'corte'], ['a1', .24, 'sube', 585, 828], ['a2', .38, 'corte', 580, 1713], ['a3', .5, 'corte', 580, 2199], ['a6', .66, 'funde', 585, 2364],
@@ -13,18 +14,17 @@ const T: [string, number, 'corte' | 'funde' | 'sube', number?, number?][] = [
   ['d0', 3, 'funde'], ['d2', 3.26, 'funde', 940, 921], ['d3', 3.48, 'funde', 585, 1419], ['d4', 3.68, 'funde'],
 ];
 ---
-<section class="dw-uso" id="funciones" aria-labelledby="fun-t" data-uso>
-  <div class="dw-uso-fijo">
+<section class="dw-uso" id="funciones" aria-labelledby="fun-t" data-uso data-tono="verde">
+  <div class="dw-uso-fijo dw-etapa">
     <h2 id="fun-t">{t.funciones.titulo}</h2>
     <ul class="dw-uso-pasos">
-      {B.map(([n, c], i) => { const [titulo, p, alt] = t.funciones.pasos[i]; return <li class:list={[{ on: i === 0 }]} data-paso>
+      {B.map(([n, c, foco, tono], i) => { const [titulo, p, alt] = t.funciones.pasos[i]; return <li class:list={[{ on: i === 0 }]} data-paso data-foco={foco} data-tono-paso={tono}>
         <img class="dw-uso-quieta" src={`${base}/${c}.webp`} alt={alt} width="702" height="1520" loading="lazy" decoding="async"/>
-        <h3>{titulo}</h3>
+        <h3><span>{titulo}</span></h3>
         <div class="dw-uso-texto"><div><p>{p}</p>{n === 7 && <a class="dw-enlace" href="#me-alcanza">{t.funciones.probar}</a>}</div></div>
       </li>; })}
     </ul>
     <div class="dw-uso-escena" aria-hidden="true">
-      {B.map(([n]) => <Monedas n={n}/>)}
       <div class="dw-uso-tel" data-uso-tel>
         <div class="dw-uso-pantalla">
           {T.map(([f, s, e, x, y]) => <img src={`${base}/${f}.webp`} alt="" width="702" height="1520" draggable="false" loading="lazy" decoding="async" data-cuadro={s} data-entra-como={e} data-toque={x ? `${(x / 11.7).toFixed(2)} ${(y! / 25.32).toFixed(2)}` : undefined}/>)}
@@ -32,6 +32,10 @@ const T: [string, number, 'corte' | 'funde' | 'sube', number?, number?][] = [
         </div>
       </div>
     </div>
+    <div class="dw-uso-escala" role="group" aria-label={t.cabecera.enlaces[0]}>
+      {B.map(([n], i) => <button type="button" aria-label={t.funciones.pasos[i][0]} data-escalon><Monedas n={n}/><b>{i + 1}</b></button>)}
+    </div>
     <p class="dw-pie-captura">{t.capturas}</p>
   </div>
+  <Ahorro id="funciones"/>
 </section>

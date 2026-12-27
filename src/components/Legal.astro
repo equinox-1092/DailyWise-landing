@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Ahorro from './Ahorro.astro';
+import { idiomaDe, PAGINAS, textos } from '../i18n';
+/** Página legal: portada con la palabra a todo el ancho y, debajo, índice y texto. La primera sección va destacada.
+    Cada sección es [ancla, título, HTML]; el ancla es igual en los dos idiomas. */
+interface Props { pagina: 'privacidad' | 'terminos'; titulo: string; palabra: string; descripcion: string; fecha: string; imagen: ImageMetadata; secciones: [string, string, string][] }
+const { pagina, titulo, palabra, descripcion, fecha, imagen, secciones } = Astro.props;
+const i = idiomaDe(Astro.currentLocale), t = textos(i);
+---
+<Layout pagina={pagina} titulo={`${titulo} | DailyWise`} descripcion={descripcion} noindex>
+  <Header pagina={pagina} />
+  <main id="contenido" class="dw-ley">
+    <div class="dw-ley-p dw-etapa" data-tono="verde">
+      <Picture src={imagen} alt="" widths={[480, 960]} sizes="(max-width: 900px) 100vw, 60vw" formats={['avif']} fallbackFormat="webp" loading="eager" decoding="async" pictureAttributes={{ class: 'dw-ley-i' }}/>
+      <h1><span class="dw-oculto">{titulo}</span><span class="dw-ley-g" aria-hidden="true"><span class="dw-palabra">{palabra}</span></span></h1>
+      <div class="dw-ley-d"><p>{descripcion}</p><p>{fecha}</p></div>
+      <nav class="dw-ley-n" aria-label={t.pie.legales}>{(['privacidad', 'terminos'] as const).map((p) => <a href={PAGINAS[p][i]} aria-current={p === pagina ? 'page' : undefined}>{p === pagina && <i class="dw-ley-m"/>}<span style={`view-transition-name:ley-${p}`}>{t.pie[p]}</span></a>)}</nav>
+      <Ahorro id="legal"/>
+    </div>
+    <div class="dw-ley-c">
+      <nav aria-label={t.pie.indice}><ul>{secciones.map(([id, n]) => <li><a href={`#${id}`}>{n}</a></li>)}</ul></nav>
+      <div>{secciones.map(([id, n, html]) => <section id={id} aria-labelledby={`${id}-t`}><h2 id={`${id}-t`}>{n}</h2><Fragment set:html={html}/></section>)}</div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<style is:global>
+  /* Entre Términos y Privacidad la pastilla se desliza y el resto se funde. Donde no hay soporte, el cambio es inmediato. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }
+  .dw-ley-m { view-transition-name: ley-pastilla }
+  /* Los textos siempre por encima de la pastilla, vaya hacia donde vaya. */
+  ::view-transition-group(ley-privacidad), ::view-transition-group(ley-terminos) { z-index: 1 }
+  ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.32,.72,0,1) }
+</style>
+<script>
+  // Marca en el índice la sección que se está leyendo.
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.dw-ley-c nav a')];
+  const ver = new IntersectionObserver((v) => v.forEach((e) => {
+    if (e.isIntersecting) enlaces.forEach((a) => (a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }), { rootMargin: '-25% 0px -65%' });
+  document.querySelectorAll('.dw-ley-c section').forEach((s) => ver.observe(s));
+</script>

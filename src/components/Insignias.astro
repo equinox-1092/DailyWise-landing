@@ -1,0 +1,13 @@
+---
+import Icono from './Icono.astro';
+/** Avisos, no enlaces: la app todavía no está en las tiendas. */
+const tiendas = [['google-play', 'Google Play'], ['apple', 'App Store']];
+---
+<ul class="insignias">
+  {tiendas.map(([icono, nombre]) => <li><Icono n={icono} t={28} /><span>Próximamente en <b>{nombre}</b></span></li>)}
+</ul>
+<style>
+  .insignias{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0;padding:0;list-style:none;font-size:.9rem;line-height:1.3;color:var(--niebla)}
+  li{display:flex;align-items:center;gap:10px}
+  b{display:block;font-size:1rem;font-weight:600;color:var(--tx)}
+</style>

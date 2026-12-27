@@ -18,6 +18,20 @@ const en: typeof es = {
     region: 'A tour of DailyWise',
     ruta: 'Tour stops',
     paradas: ['Home', 'Income', 'Budget', 'Expense', 'Streak', 'Goal', 'Week'],
+    // Las dos palabras grandes de cada parada. Se estiran hasta llenar su columna: de 9 letras como máximo.
+    palabras: [['Take', 'charge'], ['Income', 'added'], ['Daily', 'limit'], ['Quick', 'entry'], ['Streak', 'alive'], ['Saving', 'goal'], ['Clear', 'week']],
+    alts: [
+      'Home screen of the app: S/ 45.00 available today and a 12-day streak.',
+      'Home screen in dark mode, with the money available today.',
+      'Home screen: S/ 45.00 available today.',
+      'Log screen with an expense of S/ 12.50 for food.',
+      'Streaks screen: 12 days in a row and the December calendar.',
+      'Goals screen: Laptop at 70%, with S/ 1,680.00 of S/ 2,400.00.',
+      'Home screen after logging an expense: S/ 32.50 left for today.',
+    ],
+    anterior: 'Previous stop',
+    siguiente: 'Next stop',
+    sello: ['IN DEVELOPMENT · ON ANDROID NOW · ', 'In development, you can already try it on Android'],
     titulo: 'Take charge of your spending',
     sub: 'Spend calmly, save more.',
     texto: 'DailyWise tells you how much you can spend today, rewards your saving streaks and adapts to your income, fixed or variable.',
@@ -50,6 +64,7 @@ const en: typeof es = {
   },
   capturas: 'Screens from the app in development, in Spanish and with sample data.',
   momento: {
+    palabras: ['Light', 'Dark'],
     titulo: ['All clear,', 'at a glance'],
     alt: 'DailyWise home screen, half in light mode and half in dark mode: S/ 45.00 available today, a 12-day daily streak and a 2-month monthly streak.',
     comparar: 'Compare light mode and dark mode',
@@ -75,6 +90,7 @@ const en: typeof es = {
     meta: (nombre) => `Your ${nombre} goal`,
   },
   perfiles: {
+    palabras: ['Earn', 'Spend'],
     titulo: 'It adapts to how you earn and spend',
     gana: 'How you earn',
     gasta: 'How you spend',
@@ -82,8 +98,13 @@ const en: typeof es = {
     variable: ['Variable income', 'It sets aside part of every payment and never counts on money that has not arrived.', 'Stacks of coins of different heights.'],
     gfijos: ['Fixed expenses', 'It reserves rent, power and internet before they are due.', 'Tray with a house, a light bulb and a router.'],
     gfluct: ['Changing expenses', 'It adds a cushion for the odd weeks and recalculates every day.', 'A minibus, a basket, a coffee and a movie ticket floating.'],
+    cuentas: [
+      [['Left over', 'Days until payday', 'You can spend today'], ['You receive', 'You set aside 10%', 'You keep']],
+      [['Power', 'Internet', 'Reserved'], ['Your cushion', 'You spend today', 'You can spend tomorrow']],
+    ],
   },
   privacidad: {
+    palabras: ['Your', 'data'],
     titulo: 'Your data is yours',
     puntos: [
       ['It is stored on your phone', 'No cloud accounts and no servers of ours.'],
@@ -104,6 +125,7 @@ const en: typeof es = {
     ],
   },
   cierre: {
+    palabras: ['Light up', 'a streak'],
     titulo: 'Light your first streak',
     texto: 'DailyWise is still in development, but you can already try it on Android.',
     descargar: 'Download APK',
@@ -111,7 +133,7 @@ const en: typeof es = {
     detalle: (version, mb) => `Version ${version}`,
     tiendas: 'Coming soon to',
   },
-  pie: {
+  pie: { legales: 'Legal pages', indice: 'Contents',
     privacidad: 'Privacy policy',
     terminos: 'Terms',
     marcas: 'Yape and Plin are trademarks of their respective owners. DailyWise is not affiliated with them.',

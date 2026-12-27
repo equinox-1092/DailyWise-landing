@@ -1,5 +1,6 @@
 import Lenis from 'lenis';
-import { GRANDE } from '../lib/rutas';
+import { ajustarPalabras } from './palabras';
+import { wise } from './wise';
 import { leerMonto, meAlcanza, soles, type Resultado } from '../lib/ejemplo';
 
 const raiz = document.querySelector<HTMLElement>('.dw')!;
@@ -60,17 +61,25 @@ const seccion = new IntersectionObserver((es) => es.forEach((e) => enlaces.forEa
 })), { rootMargin: '-50% 0px -50% 0px' });
 new Set(enlaces.map((a) => a.hash)).forEach((h) => { const el = h && document.getElementById(h.slice(1)); if (el) seccion.observe(el); });
 
-/* Comparador claro y oscuro: `elegido` es la posición de la barra y `abierto` cuánto del recorrido ya mostró el scroll. */
-const osc = $('[data-oscuro]'), linea = $('[data-linea]'), perilla = $('[data-perilla]'), comparar = $<HTMLInputElement>('[data-comparar]');
+/* Palabras gigantes: cada una llena su columna. Las del hero las mide historia.ts. */
+const grandes = $$('.dw-palabra').filter((el) => !el.closest('[data-historia]'));
+const ajustarGrandes = () => ajustarPalabras(grandes);
+document.fonts.ready.then(ajustarGrandes);
+addEventListener('resize', ajustarGrandes);
+
+/* Comparador claro y oscuro: una sola línea corta el teléfono y la escena. `elegido` es la posición de la barra y `abierto` cuánto mostró ya el scroll. */
+const osc = $('[data-oscuro]'), noche = $('[data-noche]'), linea = $('[data-linea]'), perilla = $('[data-perilla]'), comparar = $<HTMLInputElement>('[data-comparar]'), tel = $('[data-telefono]');
 let elegido = 50, abierto = 1;
 const cortar = () => {
-  if (!osc || !linea || !perilla || !comparar) return;
-  // La perilla para a 36 px del borde. En el último 10 % la línea sigue sola hasta el borde y el modo queda completo.
-  const borde = (36 / osc.offsetWidth) * 100, en = (v: number) => borde + (v / 100) * (100 - 2 * borde);
-  const corte = elegido < 10 ? (en(10) * elegido) / 10 : elegido > 90 ? 100 - (en(10) * (100 - elegido)) / 10 : en(elegido);
-  const x = 100 - (100 - corte) * abierto;
-  osc.style.clipPath = `inset(0 0 0 ${x}%)`;
-  linea.style.transform = `translateX(${x}%)`;
+  if (!osc || !noche || !linea || !perilla || !comparar || !tel) return;
+  const escena = noche.offsetWidth, ancho = tel.offsetWidth, izq = tel.offsetLeft;
+  // La perilla para a 36 px del borde. En el último 10 % la línea sigue sola hasta el borde de la pantalla y el modo queda completo.
+  const borde = (36 / ancho) * 100, en = (v: number) => borde + (v / 100) * (100 - 2 * borde), px = (v: number) => izq + (en(v) / 100) * ancho;
+  const corte = elegido < 10 ? (px(10) * elegido) / 10 : elegido > 90 ? escena - ((escena - px(90)) * (100 - elegido)) / 10 : px(elegido);
+  const x = escena - (escena - corte) * abierto, enTel = Math.min(100, Math.max(0, ((x - izq) / ancho) * 100));
+  noche.style.clipPath = `inset(0 0 0 ${x}px)`;
+  osc.style.clipPath = `inset(0 0 0 ${enTel}%)`;
+  linea.style.transform = `translateX(${enTel}%)`;
   perilla.style.transform = `translateX(${Math.min(100 - borde, 100 - (100 - en(elegido)) * abierto)}%)`;
   comparar.setAttribute('aria-valuetext', `${Math.round(elegido)} ${comparar.dataset.valor}`);
 };
@@ -80,30 +89,10 @@ if (comparar) { comparar.value = '50'; cortar(); }
 const tope = (v: number) => Math.min(1, Math.max(0, v));
 const suave = (p: number, a: number, b: number) => { const t = tope((p - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-/* Salida del hero: los textos se van y la escena se acerca mientras la frase la cubre. Con menos movimiento solo se funde. */
-const frase = $('.dw-frase'), textos = $('.dw-textos'), ruta = $('[data-ruta]'), fondo = $('[data-escenas]');
-const avanceSalida = () => tope(1 - frase!.getBoundingClientRect().top / innerHeight);
-const salir = (p: number) => {
-  const v = 1 - suave(p, 0.02, 0.3);
-  [textos, ruta].forEach((el) => { if (el) { el.style.opacity = `${v}`; el.style.pointerEvents = v > 0.5 ? '' : 'none'; } });
-  if (!fondo) return;
-  fondo.style.opacity = `${1 - suave(p, 0.55, 0.98)}`;
-  if (!quieto) fondo.style.transform = p ? `scale(${1 + 0.1 * p})` : '';
-};
-if (frase) {
-  if (quieto) { addEventListener('scroll', () => salir(avanceSalida()), { passive: true }); salir(avanceSalida()); }
-  // Con teclado se puede volver al formulario del hero: se regresa a donde se ve entero.
-  [textos, ruta].forEach((el) => el?.addEventListener('focusin', () => {
-    if (Number(el.style.opacity || 1) < 0.9) scrollTo({ top: frase.getBoundingClientRect().top + scrollY - innerHeight, behavior: 'instant' });
-  }));
-}
-
 /* Escenas ligadas al scroll: cada una lee su avance (0 a 1) y pinta solo transform, opacity y clip-path. */
 if (!quieto) {
   const escenas: { avance: () => number; pintar: (p: number) => void; p: number }[] = [];
   const escena = (avance: () => number, pintar: (p: number) => void) => escenas.push({ avance, pintar, p: -1 });
-
-  if (frase) escena(avanceSalida, salir);
 
   /* La cuenta: cada paso tiene su tramo; el número grande baja hasta lo que queda y descansa ahí antes del siguiente. */
   const cuenta = $('[data-cuenta]');
@@ -118,6 +107,7 @@ if (!quieto) {
       total.textContent = soles(Math.round((valores[i] + (valores[i + 1] - valores[i]) * suave(t - i, 0.12, 0.72)) / 100) * 100);
       const v = suave(t, pasos.length - 0.4, pasos.length - 0.05);
       total.classList.toggle('on', v > 0);
+      fijo.dataset.tono = v > 0 ? 'verde' : 'profundo';
       hoy.style.opacity = `${v}`;
       hoy.style.transform = `translateY(${(1 - v) * 24}px)`;
     };
@@ -134,22 +124,42 @@ if (!quieto) {
     escena(() => tope(-cuenta.getBoundingClientRect().top / (cuenta.offsetHeight - innerHeight || 1)), pintar);
   }
 
-  /* Funciones: cada captura entra en su momento `s`; justo antes, un punto marca dónde se toca. Entre funciones el teléfono gira. */
+  /* Funciones: cada captura entra en su momento `s`; justo antes, un punto marca dónde se toca. El teléfono no cabe entero: la cámara sigue al dedo. Entre funciones gira. */
   const uso = $('[data-uso]');
   if (uso) {
     // Las barras del navegador pueden dejar un celular en unos 550 px de alto: el límite tiene que quedar por debajo.
-    const cabe = matchMedia('(min-height: 640px), (min-height: 480px) and (max-width: 600px)'), pasos = $$('[data-paso]', uso), equipo = $('[data-uso-tel]', uso)!, dedo = $('[data-dedo]', uso)!;
+    const cabe = matchMedia('(min-height: 480px)'), apilada = matchMedia('(max-width: 700px), (max-aspect-ratio: 1/1)'), pasos = $$('[data-paso]', uso), equipo = $('[data-uso-tel]', uso)!, dedo = $('[data-dedo]', uso)!;
     const cuadros = $$('[data-cuadro]', uso).map((el) => ({ el, s: +el.dataset.cuadro!, como: el.dataset.entraComo, toque: el.dataset.toque?.split(' ') }));
     const monedas = $$('.dw-pila', uso).flatMap((pila, k) => [...pila.children].reverse().map((el, j, t) => ({ el, s: k + (j / t.length) * 0.75 })));
-    const ajustar = () => uso.classList.toggle('pin', cabe.matches);
+    const escalones = $$('[data-escalon]', uso), marco = $('.dw-uso-fijo', uso)!, lista = $('.dw-uso-pasos', uso)!, titulo = $('h2', uso)!;
+    // Altura de la captura (en %) que la cámara deja al centro en cada momento.
+    const claves: number[][] = pasos.flatMap((el, n) => {
+      const toques = cuadros.filter((c) => c.toque && Math.floor(c.s) === n), foco = +el.dataset.foco!;
+      return [[n, 20], ...toques.flatMap((c) => [[c.s - 0.1, +c.toque![1]], [c.s + 0.02, +c.toque![1]]]), [toques.at(-1)!.s + 0.16, foco], [n + 0.94, foco]];
+    });
+    const foco = (t: number) => {
+      const i = Math.max(1, claves.findIndex(([s]) => t <= s)), [s0, y0] = claves[i - 1], [s1, y1] = claves[i];
+      return y0 + (y1 - y0) * suave(t, s0, s1);
+    };
+    let arriba = 0, abajo = 0, largo = 0;
+    const ajustar = () => {
+      uso.classList.toggle('pin', cabe.matches);
+      arriba = apilada.matches ? titulo.offsetTop + titulo.offsetHeight + 14 : 104;
+      abajo = apilada.matches ? lista.offsetTop - 14 : marco.clientHeight - 36;
+      largo = equipo.offsetHeight;
+    };
     ajustar();
-    cabe.addEventListener('change', ajustar);
-    const ir = (t: number) => scrollTo({ top: scrollY + uso.getBoundingClientRect().top + (t / 4) * (uso.offsetHeight - innerHeight), behavior: 'instant' });
+    addEventListener('resize', ajustar);
+    document.fonts.ready.then(ajustar);
+    const ir = (t: number, behavior: ScrollBehavior = 'instant') => scrollTo({ top: scrollY + uso.getBoundingClientRect().top + (t / 4) * (uso.offsetHeight - innerHeight), behavior });
+    escalones.forEach((b, i) => b.addEventListener('click', () => ir(i + 0.05, 'smooth')));
     pasos.forEach((el, i) => el.addEventListener('focusin', () => { if (cabe.matches && !el.classList.contains('on')) requestAnimationFrame(() => ir(i + 0.8)); }));
     escena(() => tope(-uso.getBoundingClientRect().top / (uso.offsetHeight - innerHeight)), (p) => {
       if (!cabe.matches) return;
       const t = p * 4, paso = Math.min(3, Math.floor(t + 0.04));
       pasos.forEach((el, i) => el.classList.toggle('on', i === paso));
+      escalones.forEach((el, i) => (i === paso ? el.setAttribute('aria-current', 'step') : el.removeAttribute('aria-current')));
+      uso.dataset.tono = pasos[paso].dataset.tonoPaso;
       monedas.forEach((m) => m.el.classList.toggle('on', t >= m.s));
       const ultimo = cuadros.filter((c) => t >= c.s).length - 1;
       cuadros.forEach(({ el, s, como }, i) => {
@@ -163,17 +173,19 @@ if (!quieto) {
       dedo.style.opacity = `${v}`;
       dedo.style.transform = `scale(${1.5 - 0.5 * v})`;
       const n = Math.round(t), giro = n > 0 && n < 4 ? tope(1 - Math.abs(t - n) / 0.16) : 0, g = giro * giro * (3 - 2 * giro);
-      equipo.style.transform = `rotateY(${(n % 2 ? -1 : 1) * 28 * g}deg) scale(${1 - 0.07 * g})`;
+      const y = Math.min(arriba, Math.max(abajo - largo, (arriba + abajo) / 2 - (foco(t) / 100) * largo)), lado = paso % 2 ? -1 : 1;
+      equipo.style.transform = `translateY(${y}px) rotateY(${(n % 2 ? -1 : 1) * 32 * g}deg) rotate(${apilada.matches ? 0 : lado * 3 * (1 - g)}deg) scale(${1 - 0.07 * g})`;
     });
   }
 
-  const pista = $('[data-pista]'), tel = $('[data-telefono]'), partido = $('[data-partido]');
-  if (pista && tel && partido) {
-    const barra = $('[data-barra]')!, pie = $('[data-pie]')!, datos = $$('[data-dato]');
-    const alto = matchMedia('(min-height: 600px), (min-height: 480px) and (max-width: 600px)'), ancho = matchMedia('(min-width: 1000px)');
+  /* Momento: el teléfono sube enorme, se asienta y la línea entra desde la derecha hasta cortar la pantalla en dos modos. */
+  const pista = $('[data-pista]');
+  if (pista && tel) {
+    const barra = $('[data-barra]')!, alto = matchMedia('(min-height: 480px)');
     const fijar = () => {
       pista.classList.toggle('pin', alto.matches);
-      if (!alto.matches) { [tel, partido, barra, pie, ...datos].forEach((el) => el.removeAttribute('style')); abierto = 1; cortar(); }
+      if (!alto.matches) { [tel, barra].forEach((el) => el.removeAttribute('style')); abierto = 1; }
+      cortar();
     };
     fijar();
     // Con el teclado, la página baja hasta donde el teléfono ya está en su sitio.
@@ -183,93 +195,16 @@ if (!quieto) {
     alto.addEventListener('change', fijar);
     escena(() => tope(-pista.getBoundingClientRect().top / (pista.offsetHeight - innerHeight)), (p) => {
       if (!alto.matches) return;
-      const asienta = suave(p, 0.4, 0.62), grande = ancho.matches ? 0.5 : 0.3;
-      const centro = innerHeight / 2 - partido.offsetTop - partido.offsetHeight / 2;
-      tel.style.transform = `translateY(${(1 - tope(p / 0.4)) * innerHeight * (ancho.matches ? 0.92 : 0.78)}px) scale(${1 + grande * (1 - asienta)})`;
-      partido.style.transform = `translateY(${(1 - asienta) * centro}px)`;
-      abierto = suave(p, 0.6, 0.74);
+      tel.style.transform = `translateY(${(1 - suave(p, 0, 0.34)) * innerHeight * 0.5}px) scale(${1 + 0.6 * (1 - suave(p, 0.05, 0.42))})`;
+      abierto = suave(p, 0.42, 0.72);
       cortar();
-      barra.style.opacity = `${suave(p, 0.6, 0.66)}`;
+      barra.style.opacity = `${suave(p, 0.42, 0.5)}`;
       comparar!.classList.toggle('lista', p > 0.7);
-      pie.style.opacity = `${suave(p, 0.6, 0.7)}`;
-      datos.forEach((el, i) => {
-        const v = ancho.matches ? suave(p, 0.6 + i * 0.05, 0.72 + i * 0.05) : 1;
-        el.style.opacity = `${v}`;
-        el.style.transform = `translateY(${(1 - v) * 32}px)`;
-      });
     });
   }
 
-  /* Cierre: el scroll arma la torre y enciende la llama. El video va en memoria para poder buscar cualquier cuadro. */
-  const encender = $('[data-encender]');
-  if (encender) {
-    const textoFin = $('.dw-final-t', encender)!, capa = $('.dw-final-v', encender)!, luz = $('.dw-final-luz', encender)!, v = $<HTMLVideoElement>('video', encender)!;
-    const alto = matchMedia('(min-height: 480px)'), vertical = matchMedia('(max-aspect-ratio: 1/1)');
-    let pedida = '', fallo = false, t = 0;
-    const base = () => `${v.dataset.torre}${vertical.matches ? '-m' : matchMedia(GRANDE).matches ? '-2k' : ''}`;
-    // Nunca se pide otro cuadro mientras se resuelve el anterior: al terminar, va directo al último pedido.
-    const buscar = () => { if (v.readyState > 0 && !v.seeking && Math.abs(v.currentTime - t * v.duration) > 0.012) v.currentTime = t * v.duration; };
-    v.addEventListener('seeked', buscar);
-    // iOS no pinta un video sin sonido hasta que se reproduce una vez; en ahorro de batería, además, espera un toque.
-    const activar = () => { v.play().then(() => { v.pause(); buscar(); }).catch(() => {}); };
-    v.addEventListener('loadeddata', () => {
-      buscar();
-      if (matchMedia('(pointer: coarse)').matches) { activar(); addEventListener('touchstart', activar, { once: true, passive: true }); }
-    });
-    const altoTorre = () => Math.min(0.76 * innerHeight, 1.78 * innerWidth, (1.04 * innerHeight - textoFin.offsetHeight - 14) / 0.59);
-    const ajustar = () => {
-      encender.classList.add('pin');
-      const h = innerHeight, texto = textoFin.offsetHeight;
-      let cabe = texto <= h;
-      // En vertical la torre va debajo del texto: la punta de la llama está al 41 % del cuadro. Si queda muy chica, la sección no se fija.
-      encender.style.removeProperty('--alto');
-      if (vertical.matches) {
-        const a = altoTorre();
-        cabe = a >= 0.42 * h;
-        if (cabe) encender.style.setProperty('--alto', `${Math.round(a)}px`);
-      }
-      encender.classList.toggle('pin', !fallo && alto.matches && cabe);
-      encender.classList.toggle('anima', !fallo);
-    };
-    const cargar = () => {
-      if (pedida === base()) return;
-      const esta = pedida = base();
-      v.poster = `${esta.replace(/-2k$/, '')}-inicio.webp`;
-      fetch(`${esta}.mp4`).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${r.status}`)))).then((b) => {
-        if (esta !== pedida) return;
-        if (v.src) URL.revokeObjectURL(v.src);
-        v.src = URL.createObjectURL(b);
-        v.load();
-      }).catch(() => { fallo = true; ajustar(); });
-    };
-    const cerca = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      cerca.disconnect();
-      cargar();
-      vertical.addEventListener('change', cargar);
-    }, { rootMargin: '200% 0px' });
-    cerca.observe(encender);
-    ajustar();
-    let ancho = innerWidth;
-    // En el celular la barra del navegador cambia el alto al desplazarse: ahí la torre se acomoda, pero la sección no se suelta ni se fija.
-    addEventListener('resize', () => {
-      if (ancho !== innerWidth || !matchMedia('(pointer: coarse)').matches) { ancho = innerWidth; ajustar(); }
-      else if (vertical.matches && encender.classList.contains('pin')) encender.style.setProperty('--alto', `${Math.round(altoTorre())}px`);
-    });
-    document.fonts.ready.then(ajustar);
-    // Fija: avanza con la sección. Si no cabe fija: avanza mientras la torre entra en pantalla.
-    const avance = () => {
-      if (encender.classList.contains('pin')) return tope(-encender.getBoundingClientRect().top / (encender.offsetHeight - innerHeight || 1));
-      const c = capa.getBoundingClientRect();
-      return tope((innerHeight - c.top) / Math.min(c.height * 1.1, innerHeight));
-    };
-    escena(avance, (p) => {
-      t = tope((p - 0.03) / 0.8) * 0.995;
-      buscar();
-      luz.style.opacity = `${suave(p, 0.7, 0.84)}`;
-      capa.classList.toggle('viva', p > 0.84);
-    });
-  }
+  const mascota = $('[data-wise]');
+  if (mascota) wise(mascota);
 
   const rueda = $('[data-rueda]');
   if (rueda) {
@@ -345,6 +280,7 @@ if (demo && res) {
     if (ultimo === null) return;
     const r = meAlcanza(ultimo, document.documentElement.lang === 'en' ? 'en' : 'es');
     res.dataset.luz = r.luz;
+    demo.closest('section')!.dataset.tono = { verde: 'turquesa', ambar: 'ambar', rojo: 'rojo' }[r.luz];
     $$('[data-r]', res).forEach((el) => { el.textContent = r[el.dataset.r as keyof Resultado]; });
   };
   probarDeNuevo = probar;

@@ -1,0 +1,159 @@
+---
+import fs from 'node:fs';
+
+const captura = (archivo: string) => (fs.existsSync(`public/capturas/${archivo}.webp`) ? `/capturas/${archivo}.webp` : undefined);
+
+/** Para la captura de Ingreso basta con agregar public/capturas/ingreso.webp. Mientras falte, se ve un aviso. */
+const capitulos = [
+  { izq: 'INGRESO', der: 'DÍA', titulo: 'Registra tu ingreso', texto: 'Anota lo que recibes, sea fijo o variable.', pantalla: 'Ingreso', src: captura('ingreso'), alt: 'Pantalla de la app para registrar un ingreso.' },
+  { izq: 'GASTO', der: 'DIARIO', titulo: 'Mira cuánto puedes gastar hoy', texto: 'La app calcula tu presupuesto diario con el dinero que ya recibiste.', pantalla: 'Presupuesto diario', src: captura('inicio-claro'), alt: 'Pantalla Inicio de la app con el monto disponible para hoy.' },
+  { izq: 'RACHA', der: 'ACTIVA', titulo: 'Mantén tu racha', texto: 'Cada día dentro de tu límite suma.', pantalla: 'Racha', src: captura('uso/b0'), alt: 'Pantalla Rachas de la app con un calendario de días cumplidos.' },
+  { izq: 'META', der: 'LOGRO', titulo: 'Ahorra para una meta', texto: 'Ponle nombre y sigue tu avance.', pantalla: 'Meta de ahorro', src: captura('uso/d0'), alt: 'Pantalla Metas de la app con una meta y su avance.' },
+];
+const cartas = [['uso/b0', 'inicio-claro'], ['inicio-oscuro', 'uso/a3']].map((lado) => lado.map(captura).filter(Boolean));
+---
+<section class="historia" id="historia" data-historia data-cap="0" aria-labelledby="t-historia">
+  {/* Sin JavaScript la historia queda como tarjetas quietas. */}
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <h2 class="oculto" id="t-historia">DailyWise en cuatro pasos</h2>
+  <div class="marco" data-marco>
+    <div class="fondo"></div>
+    <div class="pista">
+      <div class="rejilla"><div class="centro escenario"><canvas data-lienzo aria-hidden="true"></canvas></div></div>
+
+      <ol class="capitulos">
+        {capitulos.map((c, i) => (
+          <li class:list={['rejilla', 'capitulo', { activo: i === 0 }]} id={`capitulo-${i + 1}`} data-capitulo data-src={c.src} data-pantalla={c.pantalla}>
+            <div class="col izq" aria-hidden="true"><span class="palabra" data-palabra>{c.izq}</span></div>
+            <div class="centro telefono">
+              {c.src
+                ? <img src={c.src} alt={c.alt} width="702" height="1520" loading="lazy" decoding="async" />
+                : <p class="falta">Captura pendiente<br />{c.pantalla}</p>}
+            </div>
+            <div class="col der" aria-hidden="true"><span class="palabra" data-palabra>{c.der}</span></div>
+            <div class="texto"><h3>{c.titulo}</h3><p>{c.texto}</p></div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="rejilla cartas" aria-hidden="true">
+        {cartas.map((lado, i) => (
+          <div class:list={['lado', i ? 'der' : 'izq']}>
+            {lado.map((src) => <img data-carta src={src} alt="" width="702" height="1520" loading="lazy" decoding="async" />)}
+          </div>
+        ))}
+      </div>
+
+      <nav class="puntos" aria-label="Pasos de la historia">
+        {capitulos.map((c, i) => <a href={`#capitulo-${i + 1}`} aria-label={c.titulo} aria-current={i === 0 ? 'step' : undefined} data-punto></a>)}
+      </nav>
+    </div>
+  </div>
+  <p class="nota">Capturas de la app en desarrollo, con datos de ejemplo.</p>
+</section>
+
+<script>
+  import { historia } from '../scripts/historia';
+  historia(document.querySelector<HTMLElement>('[data-historia]')!);
+</script>
+
+<style>
+  @property --luz{syntax:"<color>";inherits:true;initial-value:#0F766E}
+
+  .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .capitulos{margin:0;padding:0;list-style:none}
+  h3{margin:0;font-weight:700;font-size:clamp(1.45rem,2vw,2rem);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+  .texto p{margin-top:10px;font-size:1.0625rem;line-height:1.5;text-wrap:pretty}
+
+  /* Versión quieta: sin JavaScript, con movimiento reducido o en pantallas muy bajas. Cuatro tarjetas apiladas. */
+  .escenario,.palabra,.col,.cartas,.puntos{display:none}
+  .historia{padding:var(--aire,clamp(96px,14vw,200px)) var(--pag);scroll-margin-top:0}
+  .capitulos{display:grid;gap:32px;max-width:960px;margin-inline:auto}
+  .capitulo{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center;gap:clamp(20px,6vw,72px);padding:clamp(20px,4vw,48px);border-radius:32px;background:#0A3F3B}
+  .telefono{padding:6px;border-radius:32px;background:#021B19}
+  .telefono img,.falta{display:block;width:100%;height:auto;aspect-ratio:702/1520;border-radius:26px;object-fit:cover}
+  .falta{display:grid;place-content:center;margin:0;padding:16px;text-align:center;border:2px dashed var(--menta);color:var(--niebla)}
+  .nota{max-width:960px;margin:32px auto 0}
+
+  /* Versión fija: la misma consulta que CONSULTA_FIJA (src/lib/historia.ts). */
+  @media (prefers-reduced-motion:no-preference) and (min-height:480px){
+    :global(html.js){
+      .historia{--luz:#0F766E;--alto:100svh;--tel:min(30vw,var(--alto)*.48);--hueco:clamp(16px,2vw,32px);position:relative;height:400vh;padding:0;transition:--luz .6s ease}
+      .historia[data-cap="1"]{--luz:#14B8A6}
+      .historia[data-cap="2"]{--luz:#A66A08}
+      .historia[data-cap="3"]{--luz:#0B5A54}
+      .marco{position:sticky;top:0;height:100vh;overflow:clip}
+      .fondo{position:absolute;inset:0;background:radial-gradient(ellipse 46vw 62vh at 50% 50%,var(--luz),transparent)}
+      .fondo::after{content:"";position:absolute;inset:0;background:url(/dw/grano.png)}
+      .pista{position:absolute;inset:0 0 auto;height:var(--alto)}
+
+      .rejilla{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) var(--tel) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 var(--hueco);align-items:center;max-width:none;margin:0;padding:0 var(--pag);border-radius:0;background:none;pointer-events:none}
+      .centro{grid-column:2;grid-row:1}
+      /* El lienzo sobresale de su columna para no cortar las monedas. El teléfono se mide contra la columna. */
+      .escenario{display:block;position:relative;align-self:stretch}
+      .escenario canvas{position:absolute;inset:0 -9vw;width:calc(100% + 18vw);height:100%;opacity:0;transition:opacity .4s ease}
+      .tridi canvas{opacity:1}
+      .tridi .telefono{visibility:hidden}
+      .telefono{justify-self:center;width:min(100%,var(--alto)*.33)}
+      .capitulos{display:block;max-width:none}
+
+      /* Lo que sale sube 20 px. Lo que entra aparece 150 ms después, ya en su sitio. */
+      .capitulo>*{opacity:0;translate:0 -20px;transition:opacity .25s ease,translate .25s var(--sale)}
+      .capitulo.activo>*{opacity:1;translate:0 0;transition:opacity .4s ease .15s,translate 0s .15s}
+      .capitulo>.telefono,.capitulo.activo>.telefono{translate:0 0}
+
+      .col{display:block;min-width:0;grid-row:1}
+      .col.izq{grid-column:1;text-align:left}
+      .col.der{grid-column:3;display:flex;justify-content:flex-end}
+      .palabra{display:inline-block;flex:none;font-weight:700;font-size:clamp(56px,9.4vw,190px);line-height:.9;white-space:nowrap;scale:var(--headline-width,1) 1;transform-origin:left}
+      .der .palabra{transform-origin:right}
+      .texto{position:absolute;left:var(--pag);bottom:max(32px,7svh);width:min(calc((100% - var(--tel))/2 - var(--pag) - var(--hueco)),380px)}
+
+      .puntos{position:absolute;right:calc((var(--pag) - 44px)/2);top:50%;display:grid;translate:0 -50%}
+      .puntos a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;touch-action:manipulation}
+      .puntos a:focus-visible{outline-offset:-6px}
+      .puntos a::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--tx);opacity:.6;scale:.67;transition:scale .25s var(--sale),opacity .25s ease,background-color .25s ease}
+      .puntos a[aria-current]::after{background:var(--ambar);opacity:1;scale:1.17}
+
+      /* Final: las palabras dejan su lugar a las demás pantallas. */
+      .cartas{display:grid}
+      .lado{display:flex;gap:clamp(10px,1.4vw,22px);min-width:0;grid-row:1}
+      .lado.izq{grid-column:1;justify-content:flex-end}
+      .lado.der{grid-column:3}
+      .lado img{flex:0 1 auto;width:min(50% - 11px,23svh);height:auto;border-radius:clamp(12px,1.6vw,24px);opacity:0;transform:translateX(-46vw);transition:transform .45s var(--sale),opacity .25s ease}
+      .lado.der img{transform:translateX(46vw)}
+      .fila .lado img{opacity:1;transform:none;transition:transform .8s var(--sale),opacity .35s ease}
+      .fila .izq img:first-child,.fila .der img:last-child{transition-delay:.08s}
+      .fila .capitulo.activo>.col{opacity:0;translate:0 -20px;transition:opacity .25s ease,translate .25s var(--sale)}
+      .historia>.nota{position:absolute;right:var(--pag);bottom:max(32px,7vh);z-index:1;max-width:22ch;margin:0;text-align:right}
+    }
+  }
+
+  /* Teléfonos: texto arriba, palabras encima y debajo del teléfono, puntos al pie. */
+  @media (prefers-reduced-motion:no-preference) and (min-height:480px) and (max-width:600px),(prefers-reduced-motion:no-preference) and (min-height:480px) and (max-aspect-ratio:4/5){
+    :global(html.js){
+      .rejilla{--letra:clamp(48px,min(15vw,9svh),120px);grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(104px,17svh,150px) calc(var(--letra)*.9) minmax(0,1fr) calc(var(--letra)*.9);gap:clamp(6px,1.2svh,14px) 0;padding:clamp(16px,3svh,36px) var(--pag) 52px}
+      .centro{grid-column:1;grid-row:3}
+      .escenario canvas{inset:-28px calc(var(--pag)*-1);width:calc(100% + var(--pag)*2);height:calc(100% + 56px)}
+      .telefono{width:auto;height:100%;aspect-ratio:714/1532}
+      .texto{position:static;grid-row:1;align-self:start;width:auto}
+      .historia .texto p{margin-top:6px}
+      @media (max-height:700px){
+        .texto h3{font-size:1.25rem}
+        .historia .texto p{margin-top:4px;font-size:.9375rem;line-height:1.4}
+      }
+      .palabra{font-size:var(--letra)}
+      .col.izq{grid-column:1;grid-row:2}
+      .col.der{grid-column:1;grid-row:4}
+      /* Debajo del teléfono solo se desvanece: si subiera, lo pisaría. */
+      .historia .capitulo>.col.der{translate:0 0}
+      .puntos{top:auto;right:auto;left:50%;bottom:4px;grid-auto-flow:column;translate:-50% 0}
+      .lado.izq,.lado.der{grid-column:1;grid-row:3}
+      .lado.izq{justify-content:flex-start}
+      .lado.der{justify-content:flex-end}
+      .lado img{width:19vw;max-width:140px}
+      .lado.izq img:first-child,.lado.der img:last-child{display:none}
+      .historia>.nota{display:none}
+    }
+  }
+</style>

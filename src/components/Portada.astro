@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Carga from './Carga.astro';
 import Header from './Header.astro';
-import ScrollWorld from './ScrollWorld.astro';
+import Hero from './Hero.astro';
 import Tagline from './Tagline.astro';
 import Funciones from './Funciones.astro';
 import Momento from './Momento.astro';
@@ -14,10 +15,11 @@ import Footer from './Footer.astro';
 import { textos } from '../i18n';
 const t = textos(Astro.currentLocale).meta;
 ---
-<Layout recorrido pagina="inicio" titulo={t.titulo} descripcion={t.descripcion}>
+<Layout pagina="inicio" titulo={t.titulo} descripcion={t.descripcion}>
+  <Carga />
   <Header />
   <main id="contenido">
-    <ScrollWorld /><Tagline /><Funciones /><Momento /><Demo /><Perfiles /><Privacidad /><Faq /><FinalCta />
+    <Hero /><Tagline /><Funciones /><Momento /><Demo /><Perfiles /><Privacidad /><Faq /><FinalCta />
   </main>
   <Footer />
 </Layout>

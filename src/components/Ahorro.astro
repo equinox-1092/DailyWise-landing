@@ -1,0 +1,23 @@
+---
+/** Borde entre secciones: pilas de monedas que crecen como un gráfico de ahorro. Va al final de una sección con `position:relative`.
+    Las monedas se apoyan en el borde inferior, por delante de lo que haya; con `debajo` cuelgan una franja del mismo color, para no tapar el contenido. */
+interface Props { id: string; debajo?: boolean }
+const { id, debajo = false } = Astro.props, ALTO = 11;
+// Monedas de cada pila, de izquierda a derecha. Sube con pausas, como un ahorro real. En el teléfono salen 8.
+const ANCHA = [1, 1, 2, 1, 2, 2, 3, 2, 3, 3, 2, 3, 4, 3, 4, 4, 5, 4, 5, 6, 5, 6, 7, 8], CORTA = [1, 2, 2, 3, 3, 4, 5, 6];
+const capas = [
+  ...[0, 1, 2].map((c) => ({ clase: 'ancha', w: 1440, h: 104, c, pilas: ANCHA.map((n, i) => ({ n, i })).filter(({ i }) => i % 3 === c) })),
+  { clase: 'corta', w: 480, h: 82, c: 0, pilas: CORTA.map((n, i) => ({ n, i })) },
+];
+---
+<div class:list={['dw-ahorro', { debajo }]} aria-hidden="true">
+  <svg class="def" width="0" height="0" focusable="false"><symbol id={`pila-${id}`} overflow="visible">
+    {Array.from({ length: 8 }, (_, k) => 7 - k).map((k) => <g transform={`translate(${[0, 1.5, -1, 0.5, -1.5, 1, 0, -0.5][k]} ${k * ALTO})`}>
+      <path class="dw-m-canto" d={`M-22 0V${ALTO}A22 5 0 0 0 22 ${ALTO}V0Z`}/><path class="dw-m-luz" d="M-19 3.6A22 5 0 0 0 -7 6.2V15.6A22 5 0 0 1 -19 13Z"/><path class="dw-m-estria" d="M-17 4v9M-11 5v9M-4 6v9M4 6v9M11 5v9M17 4v9"/>
+      <ellipse class="dw-m-cara" rx="22" ry="5"/><ellipse class="dw-m-aro" rx="16" ry="3.2"/>
+    </g>)}
+  </symbol></svg>
+  {capas.map(({ clase, w, h, c, pilas }) => <svg class={clase} style={`--k:${c}`} viewBox={`0 0 ${w} ${h}`} focusable="false">
+    {pilas.map(({ n, i }) => <use href={`#pila-${id}`} x={i * 60 + 30} y={h - n * ALTO - 4}/>)}
+  </svg>)}
+</div>

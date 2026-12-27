@@ -1,0 +1,44 @@
+---
+import Marca from './Marca.astro';
+/** Carga: se enciende la llama, se arma el logo, vuela a la cabecera y el fondo se cierra sobre él.
+    Sale al abrir o recargar la página; no al volver desde otra página del sitio, con un enlace directo a una sección ni con movimiento reducido. Un toque, la rueda o una tecla la saltan. */
+---
+<div class="dw-carga" data-carga aria-hidden="true">
+  <div class="dw-carga-fondo"></div>
+  <div class="dw-carga-logo"><span class="dw-carga-vuelo dw-logo"><span class="dw-carga-m"><Marca t={34}/><Marca t={34}/></span><span class="dw-carga-n">{[...'DailyWise'].map((l, i) => <i style={`--i:${i}`}>{l}</i>)}</span></span></div>
+</div>
+{/* En línea y sin dependencias: si otro script falla, la carga igual se abre. */}
+<script is:inline>
+(() => {
+  const raiz = document.querySelector('.dw'), carga = document.querySelector('[data-carga]');
+  const tipo = performance.getEntriesByType('navigation')[0]?.type;
+  const interna = tipo === 'back_forward' || location.hash || document.referrer.startsWith(location.origin + '/');
+  if ((tipo !== 'reload' && interna) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  raiz.classList.add('cargando');
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms)), pasos = ['pointerdown', 'wheel', 'keydown', 'touchmove'];
+  let abierta = false;
+  function abrir() {
+    if (abierta) return;
+    abierta = true;
+    pasos.forEach((e) => removeEventListener(e, abrir));
+    const vuelo = carga.querySelector('.dw-carga-vuelo'), fondo = carga.querySelector('.dw-carga-fondo');
+    const fin = () => { if (raiz.classList.contains('cargando')) { raiz.classList.remove('cargando', 'abriendo'); dispatchEvent(new Event('dw-abierta')); } };
+    const meta = document.querySelector('.dw-cab>.dw-logo svg'), marca = vuelo.querySelector('svg');
+    if (!meta || !vuelo.animate) { fin(); return; }
+    const a = marca.getBoundingClientRect(), b = meta.getBoundingClientRect(), v = vuelo.getBoundingClientRect(), s = b.width / a.width;
+    const x = b.left - v.left - (a.left - v.left) * s, y = b.top - v.top - (a.top - v.top) * s;
+    const cx = b.left + b.width / 2, cy = b.top + b.height / 2, r = Math.hypot(innerWidth - cx, innerHeight - cy);
+    raiz.classList.add('abriendo');
+    const opciones = { duration: 760, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'forwards' };
+    vuelo.animate([{ transform: 'none' }, { transform: `translate(${x}px,${y}px) scale(${s})` }], opciones);
+    fondo.animate([{ clipPath: `circle(${r}px at ${cx}px ${cy}px)` }, { clipPath: `circle(0px at ${cx}px ${cy}px)` }], { ...opciones, delay: 90 }).onfinish = fin;
+    setTimeout(fin, 1500); // por si el navegador no avisa que terminó
+  }
+  pasos.forEach((e) => addEventListener(e, abrir, { passive: true }));
+  // Lo mínimo para leer el logo; después, hasta que estén las letras y la primera pantalla. Nunca más de 3 s.
+  addEventListener('DOMContentLoaded', () => {
+    const foto = document.querySelector('.dwh-cap .dwh-tel img');
+    Promise.race([Promise.all([espera(1250), document.fonts.ready, foto && foto.decode().catch(() => {})]), espera(3000)]).then(abrir);
+  });
+})();
+</script>

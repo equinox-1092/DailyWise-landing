@@ -13,7 +13,7 @@ const PASOS = [
 ---
 <section class="dw-frase" aria-labelledby="tag-t">
   <div class="dw-cuenta" data-cuenta={disponible}>
-    <div class="dw-cuenta-fijo">
+    <div class="dw-cuenta-fijo dw-etapa" data-tono="profundo">
       <h2 id="tag-t">{t.tienes} <span class="dw-junto">{soles(disponible)}.</span> {t.pregunta}</h2>
       <ol class="dw-cuenta-pasos">
         {PASOS.map(([n, m, queda]) => <li class="on" data-queda={queda}><span>{n}</span><b class="dw-cifra">{m}</b></li>)}

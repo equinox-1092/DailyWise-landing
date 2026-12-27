@@ -1,0 +1,21 @@
+---
+/** Insignia circular: texto real sobre un trazo circular. `id` evita trazos repetidos en la página. */
+interface Props { id: string; texto?: string; nombre?: string }
+const { id, texto = 'PRÓXIMAMENTE · LISTA DE ESPERA · ', nombre = 'Próximamente, lista de espera' } = Astro.props;
+const R = 40;
+const vuelta = +(2 * Math.PI * R).toFixed(2);
+---
+<svg class="sello" viewBox="0 0 100 100" role="img" aria-label={nombre}>
+  <defs><path id={id} d={`M50,${50 - R} a${R},${R} 0 1 1 0,${2 * R} a${R},${R} 0 1 1 0,${-2 * R}`} /></defs>
+  {/* textLength cierra el círculo exacto con cualquier fuente. */}
+  <g class="gira"><text><textPath href={`#${id}`} textLength={vuelta} lengthAdjust="spacing">{texto}</textPath></text></g>
+  <path fill="#F59E0B" transform="translate(50 50) scale(.24) translate(-251.4 -256.3)" d="M234.7,188.5 C251,193 268.3,211 268.3,232 C268.3,240 265.3,245 265.3,250 C265.3,254 267.5,256.6 271,256.6 C278,256.6 285,247 284.5,231 C296,241 303.7,257 303.7,274 C303.7,302 280,324.1 251.2,324.1 C222,324.1 199,301 199,272.5 C199,239 235,232 236.2,203 C236.2,198 235.7,193 234.7,188.5 Z" />
+</svg>
+
+<style>
+  .sello{display:block;width:clamp(104px,9vw,136px);height:auto;overflow:visible}
+  text{font-family:Poppins,"DW Poppins",system-ui,sans-serif;font-weight:750;font-size:9.5px;fill:var(--tx)}
+  .gira{transform-origin:50px 50px;animation:gira 24s linear infinite}
+  @keyframes gira{to{transform:rotate(1turn)}}
+  @media (prefers-reduced-motion:reduce){.gira{animation-play-state:paused}}
+</style>

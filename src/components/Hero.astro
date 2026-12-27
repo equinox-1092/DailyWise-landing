@@ -1,0 +1,87 @@
+---
+import fs from 'node:fs';
+import '../styles/hero.css';
+import Icono from './Icono.astro';
+import Sello from './Sello.astro';
+import Ahorro from './Ahorro.astro';
+import { ola } from '../lib/ondas';
+import { presupuestoHoy, soles } from '../lib/ejemplo';
+import { textos } from '../i18n';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/capturas`;
+const todo = textos(Astro.currentLocale), t = todo.recorrido;
+const nota = (texto: string, titulo: readonly string[]) => ({ titulo: titulo[0], texto: titulo[1], extra: texto });
+// Parada, captura real y color de la escena. Cuando exista public/capturas/ingreso.webp, la parada Ingreso la usa sola.
+const PARADAS = [
+  { id: 'arriba', src: 'inicio-claro', tono: 'verde', titulo: t.titulo, texto: t.texto, extra: '' },
+  { id: 'ingreso', src: fs.existsSync('public/capturas/ingreso.webp') ? 'ingreso' : 'inicio-oscuro', tono: 'profundo', ...nota('', t.ingreso) },
+  { id: 'presupuesto', src: 'inicio-claro', tono: 'turquesa', ...nota(t.presupuesto[2], t.presupuesto) },
+  { id: 'gasto', src: 'uso/a3', tono: 'verde', ...nota('', t.gasto) },
+  { id: 'racha', src: 'uso/b0', tono: 'ambar', ...nota('', t.racha) },
+  { id: 'meta', src: 'uso/d0', tono: 'profundo', ...nota('', t.meta) },
+  { id: 'cierre', src: 'uso/a6', tono: 'turquesa', ...nota('', t.semana) },
+];
+// Tarjetas de la fila final: captura, color, destino y nombre. En vertical quedan solo las dos junto al teléfono.
+const CARTAS = [
+  [['inicio-claro', 'profundo', 'presupuesto', t.paradas[2]], ['uso/b0', 'ambar', 'racha', t.paradas[4]]],
+  [['uso/d0', 'ambar', 'meta', t.paradas[5]], ['uso/c3', 'profundo', 'me-alcanza', todo.cabecera.enlaces[1]]],
+];
+// Sombra, canto claro y cuerpo. Sus bordes son casi iguales y se mueven a destiempo: el canto cambia de grosor, como un líquido espeso.
+const OLAS = [ola(0.26), ola(0.31), ola(0.34)], BRILLO = ola(0.34, 1.6).linea;
+---
+{/* El teléfono 3D cuenta las siete paradas. Sin JavaScript, con movimiento reducido o en pantallas bajas quedan como tarjetas. */}
+<section class="dwh" id="inicio" data-historia data-cap="0" data-tono="verde" aria-label={t.region}>
+  <div class="dwh-marco" data-marco>
+    <div class="dwh-olas" aria-hidden="true">
+      {[0, 1].map(() => (
+        <div class="dwh-ola" data-ola data-tono="verde">
+          {OLAS.map((o, k) => <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d={o.cuerpo}/>{k === 2 && <><path class="brillo ancho" d={BRILLO}/><path class="brillo" d={BRILLO}/></>}</svg>)}
+          <i></i><i></i><i></i><i></i>
+        </div>
+      ))}
+    </div>
+    <div class="dwh-pista">
+      <ol class="dwh-lista">
+        {PARADAS.map((p, i) => (
+          <li class:list={['dwh-reja dwh-cap', { activo: i === 0 }]} id={p.id} data-capitulo data-tono={p.tono} data-src={`${base}/${p.src}.webp`} data-pantalla={t.paradas[i]}>
+            <div class="dwh-col izq" aria-hidden="true"><span class="dw-palabra" data-palabra>{t.palabras[i][0]}</span></div>
+            <div class="dwh-tel"><img src={`${base}/${p.src}.webp`} alt={t.alts[i]} width="702" height="1520" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} decoding="async"/></div>
+            <div class="dwh-col der" aria-hidden="true"><span class="dw-palabra" data-palabra>{t.palabras[i][1]}</span></div>
+            <div class="dwh-texto">
+              {i ? <h2>{p.titulo}{p.id === 'presupuesto' && <> <span class="dw-cifra">{soles(presupuestoHoy)}</span></>}</h2> : <><h1>{p.titulo}</h1><p class="dwh-sub">{t.sub}</p></>}
+              <p>{p.texto}</p>
+              {p.extra && <p class="dwh-ejemplo">{p.extra}</p>}
+              {!i && <a class="dw-boton" href="#me-alcanza">{t.boton}</a>}
+              {!i && <ul class="dwh-notas">{t.notas.map((n) => <li><Icono n="check" t={18}/>{n}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="dwh-reja dwh-escena" aria-hidden="true"><div class="dwh-hueco"><canvas data-lienzo></canvas></div></div>
+
+      <div class="dwh-reja dwh-cartas">
+        {CARTAS.map((lado, i) => <div class:list={['dwh-lado', i ? 'der' : 'izq']}>{lado.map(([src, tono, destino, nombre]) => (
+          <a class="dwh-carta" href={`#${destino}`} data-tono={tono} data-salto><span class="dwh-carta-v"><img data-carta src={`${base}/${src}.webp`} alt="" width="702" height="1520" loading="lazy" decoding="async"/></span><b>{nombre}</b></a>
+        ))}</div>)}
+      </div>
+
+      <div class="dwh-sello"><Sello id="sello-hero" texto={t.sello[0]} nombre={t.sello[1]}/></div>
+
+      <nav class="dwh-puntos" aria-label={t.ruta}>
+        {PARADAS.map((p, i) => <a href={`#${p.id}`} aria-label={t.paradas[i]} aria-current={i === 0 ? 'step' : undefined} data-punto></a>)}
+      </nav>
+      <div class="dwh-mando">
+        <p aria-hidden="true"><b class="dw-cifra"><span data-numero>1</span>/{PARADAS.length}</b> <span data-nombre>{t.paradas[0]}</span></p>
+        <button type="button" data-ir="-1" aria-label={t.anterior} disabled><Icono n="chevron-up"/></button>
+        <button type="button" data-ir="1" aria-label={t.siguiente}><Icono n="chevron-down"/></button>
+      </div>
+      <p class="dwh-nota">{todo.capturas}</p>
+    </div>
+  </div>
+  <Ahorro id="hero" debajo/>
+</section>
+<script>
+  import { historia } from '../scripts/historia';
+  historia(document.querySelector<HTMLElement>('[data-historia]')!);
+</script>

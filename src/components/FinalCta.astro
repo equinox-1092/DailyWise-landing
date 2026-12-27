@@ -1,28 +1,28 @@
 ---
 import Icono from './Icono.astro';
-import { GRANDE, SECCIONES } from '../lib/rutas';
+import { WISE } from '../lib/rutas';
 import { APK, REPOSITORIO } from '../lib/apk';
 import { textos } from '../i18n';
 const t = textos(Astro.currentLocale).cierre;
-const torre = `${SECCIONES}/torre`;
+/** Wise debajo del texto. dw.css repite esta consulta. */
+const vertical = '(max-aspect-ratio: 1/1)';
 ---
-{/* El scroll arma la torre y enciende la llama (dw.ts). Sin JavaScript, con movimiento reducido o si el video falla, queda la torre encendida. */}
-<section class="dw-final" aria-labelledby="fin-t" data-encender>
+{/* Wise sigue el cursor (wise.ts). Sin JavaScript, con movimiento reducido o si el video falla, queda la imagen fija. */}
+<section class="dw-final" aria-labelledby="fin-t">
   <div class="dw-final-fijo">
-    <div class="dw-final-v" aria-hidden="true">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset={`${torre}-m.webp`} width="1080" height="1920"/><source media={GRANDE} srcset={`${torre}-2k.webp`}/><img src={`${torre}.webp`} alt="" width="1920" height="1080" loading="lazy" decoding="async"/></picture>
-      <video data-torre={torre} muted playsinline preload="none" tabindex="-1"></video>
-      <i class="dw-final-luz"></i>
+    <div class="dw-final-v" aria-hidden="true" data-wise data-vertical={vertical}>
+      <picture><source media={vertical} srcset={`${WISE}/wise-m.webp`} width="960" height="720"/><img src={`${WISE}/wise.webp`} alt="" width="1920" height="1080" loading="lazy" decoding="async"/></picture>
+      <video muted playsinline preload="none" tabindex="-1" data-src={`${WISE}/nivel.mp4`} data-movil={`${WISE}/nivel-m.mp4`}></video>
     </div>
+    <h2 id="fin-t" class="dw-par"><span class="dw-oculto">{t.titulo}</span><span class="izq" aria-hidden="true"><span class="dw-palabra">{t.palabras[0]}</span></span><span class="der" aria-hidden="true"><span class="dw-palabra">{t.palabras[1]}</span></span></h2>
     <div class="dw-final-t">
-      <h2 id="fin-t">{t.titulo}</h2>
-      <p class="dw-final-p tw:text-lg tw:text-niebla">{t.texto}</p>
-      <div class="dw-final-b tw:flex tw:flex-wrap tw:gap-3">
-        <a class="dw-boton tw:gap-2.5" href={APK.url} download={APK.nombre} aria-describedby="fin-apk"><Icono n="download"/>{t.descargar}</a>
-        <a class="dw-boton dw-boton-2 tw:gap-2.5" href={REPOSITORIO}><Icono n="github"/>{t.github}</a>
+      <p class="dw-final-p">{t.texto}</p>
+      <div class="dw-final-b">
+        <a class="dw-boton" href={APK.url} download={APK.nombre} data-gesto="apk" aria-describedby="fin-apk"><Icono n="download"/>{t.descargar}</a>
+        <a class="dw-boton dw-boton-2" href={REPOSITORIO} data-gesto="github"><Icono n="github"/>{t.github}</a>
       </div>
-      <p id="fin-apk" class="tw:mt-3 tw:text-niebla">{t.detalle(APK.version, APK.mb)}</p>
-      <p class="dw-final-s tw:flex tw:flex-wrap tw:items-center tw:gap-x-5 tw:gap-y-2"><b>{t.tiendas}</b><span class="tw:inline-flex tw:items-center tw:gap-2"><Icono n="google-play" t={24}/>Google Play</span><span class="tw:inline-flex tw:items-center tw:gap-2"><Icono n="apple" t={24}/>App Store</span></p>
+      <p id="fin-apk" class="dw-final-d">{t.detalle(APK.version, APK.mb)}</p>
     </div>
+    <p class="dw-final-s"><b>{t.tiendas}</b><span><Icono n="google-play" t={24}/>Google Play</span><span><Icono n="apple" t={24}/>App Store</span></p>
   </div>
 </section>

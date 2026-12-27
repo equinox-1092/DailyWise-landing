@@ -16,6 +16,20 @@ const es = {
     region: 'Recorrido por DailyWise',
     ruta: 'Paradas del recorrido',
     paradas: ['Inicio', 'Ingreso', 'Presupuesto', 'Gasto', 'Racha', 'Meta', 'Semana'],
+    // Las dos palabras grandes de cada parada. Se estiran hasta llenar su columna: de 9 letras como máximo.
+    palabras: [['Domina', 'gastos'], ['Llega', 'dinero'], ['Gasto', 'diario'], ['Anota', 'rápido'], ['Racha', 'activa'], ['Meta', 'logro'], ['Semana', 'clara']],
+    alts: [
+      'Pantalla Inicio de la app: disponible hoy S/ 45.00 y racha de 12 días.',
+      'Pantalla Inicio en modo oscuro, con el dinero disponible para hoy.',
+      'Pantalla Inicio: disponible hoy S/ 45.00.',
+      'Pantalla Registrar con un gasto de S/ 12.50 en Comida.',
+      'Pantalla Rachas: 12 días seguidos y el calendario de diciembre.',
+      'Pantalla Metas: Laptop al 70 %, con S/ 1,680.00 de S/ 2,400.00.',
+      'Pantalla Inicio después de registrar un gasto: quedan S/ 32.50 para hoy.',
+    ],
+    anterior: 'Parada anterior',
+    siguiente: 'Parada siguiente',
+    sello: ['EN DESARROLLO · YA EN ANDROID · ', 'En desarrollo, ya puedes probarla en Android'],
     titulo: 'Domina tus gastos cada día',
     sub: 'Gasta con calma, ahorra más.',
     texto: 'DailyWise te dice cuánto puedes gastar hoy, premia tus rachas de ahorro y se adapta a tus ingresos, sean fijos o variables.',
@@ -49,6 +63,7 @@ const es = {
   },
   capturas: 'Capturas de la app en desarrollo, con datos de ejemplo.',
   momento: {
+    palabras: ['Claro', 'Oscuro'],
     titulo: ['Todo claro,', 'de un vistazo'],
     alt: 'Pantalla Inicio de DailyWise, mitad en modo claro y mitad en modo oscuro: disponible hoy S/ 45.00, racha diaria de 12 días y racha mensual de 2 meses.',
     comparar: 'Comparar el modo claro y el modo oscuro',
@@ -74,6 +89,7 @@ const es = {
     meta: (nombre: string) => `Tu meta ${nombre}`,
   },
   perfiles: {
+    palabras: ['Ganas', 'Gastas'],
     titulo: 'Se adapta a cómo ganas y gastas',
     gana: 'Cómo ganas',
     gasta: 'Cómo gastas',
@@ -82,8 +98,13 @@ const es = {
     variable: ['Ingreso variable', 'Aparta una parte de cada ingreso y nunca cuenta con dinero que todavía no llega.', 'Pilas de monedas de distintas alturas.'],
     gfijos: ['Gastos fijos', 'Reserva alquiler, luz e internet antes de que venzan.', 'Bandeja con una casa, un foco y un router.'],
     gfluct: ['Gastos fluctuantes', 'Suma un colchón para las semanas distintas y recalcula cada día.', 'Combi, canasta, café y entrada de cine flotando.'],
+    cuentas: [
+      [['Te queda libre', 'Días hasta tu pago', 'Puedes gastar hoy'], ['Recibes', 'Apartas el 10 %', 'Te quedan']],
+      [['Luz', 'Internet', 'Reservado'], ['Tu colchón', 'Gastas hoy', 'Mañana puedes gastar']],
+    ],
   },
   privacidad: {
+    palabras: ['Tus datos', 'tuyos'],
     titulo: 'Tus datos, tuyos',
     puntos: [
       ['Se guardan en tu teléfono', 'Sin cuentas en la nube ni servidores nuestros.'],
@@ -104,6 +125,7 @@ const es = {
     ],
   },
   cierre: {
+    palabras: ['Enciende', 'tu racha'],
     titulo: 'Enciende tu primera racha',
     texto: 'DailyWise sigue en desarrollo, pero ya puedes probarla en Android.',
     descargar: 'Descargar APK',
@@ -111,7 +133,7 @@ const es = {
     detalle: (version: string, mb: string) => `Versión ${version}`,
     tiendas: 'Próximamente en',
   },
-  pie: {
+  pie: { legales: 'Páginas legales', indice: 'Índice',
     privacidad: 'Política de privacidad',
     terminos: 'Términos',
     marcas: 'Yape y Plin son marcas de sus respectivos titulares. DailyWise no está afiliada a ellas.',

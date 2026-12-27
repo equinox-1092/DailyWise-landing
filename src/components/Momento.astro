@@ -7,8 +7,16 @@ const ICONOS = ['chart-box-outline', 'backup-restore', 'file-export-outline', 't
 ---
 <section class="dw-momento" data-momento aria-labelledby="mom-t">
   <div class="dw-mom-pista" data-pista>
-    <div class="dw-mom-fijo">
-      <h2 id="mom-t" class="dw-partido" data-partido><span>{m.titulo[0]}</span>{' '}<span>{m.titulo[1]}</span></h2>
+    <div class="dw-mom-fijo" data-fijo>
+      {/* La misma escena en los dos modos. La línea del teléfono corta la pantalla entera. */}
+      <div class="dw-cara">
+        <h2 id="mom-t"><span>{m.titulo[0]}</span>{' '}<span>{m.titulo[1]}</span></h2>
+        <div class="dw-par" aria-hidden="true"><div class="izq"><span class="dw-palabra">{m.palabras[0]}</span></div><div class="der"><span class="dw-palabra">{m.palabras[1]}</span></div></div>
+      </div>
+      <div class="dw-cara osc" data-noche aria-hidden="true">
+        <p class="dw-cara-t"><span>{m.titulo[0]}</span>{' '}<span>{m.titulo[1]}</span></p>
+        <div class="dw-par"><div class="izq"><span class="dw-palabra">{m.palabras[0]}</span></div><div class="der"><span class="dw-palabra">{m.palabras[1]}</span></div></div>
+      </div>
       <div class="dw-telefono" data-telefono>
         <Captura nombre="inicio-claro" alt={m.alt}/>
         <div class="dw-telefono-osc" data-oscuro><Captura nombre="inicio-oscuro" alt=""/></div>
@@ -18,10 +26,10 @@ const ICONOS = ['chart-box-outline', 'backup-restore', 'file-export-outline', 't
           <div class="dw-barra-perilla" data-perilla aria-hidden="true"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
         </div>
       </div>
-      <p class="dw-pie-captura" data-pie>{t.capturas}</p>
     </div>
   </div>
   <ul class="dw-mom-lista">
-    {m.datos.map(([n, p], k) => <li data-dato><span class="tw:text-menta"><Icono n={ICONOS[k]} t={28}/></span><div><h3 class="tw:text-xl">{n}</h3><p class="tw:mt-1 tw:text-niebla">{p}</p></div></li>)}
+    {m.datos.map(([n, p], k) => <li data-entra style={`--i:${k}`}><span class="tw:text-menta"><Icono n={ICONOS[k]} t={44}/></span><div><h3>{n}</h3><p class="tw:mt-1 tw:text-niebla">{p}</p></div></li>)}
   </ul>
+  <p class="dw-pie-captura">{t.capturas}</p>
 </section>

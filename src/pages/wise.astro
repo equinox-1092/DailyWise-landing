@@ -1,0 +1,176 @@
+---
+import Marca from '../components/Marca.astro';
+import Insignias from '../components/Insignias.astro';
+import ListaEspera from '../components/ListaEspera.astro';
+import Historia from '../components/Historia.astro';
+import Sello from '../components/Sello.astro';
+
+/** Wise arriba y el texto debajo. El CSS de abajo repite esta consulta. */
+const vertical = '(max-aspect-ratio: 4/3), (max-width: 900px) and (min-height: 481px)';
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>DailyWise | Domina tus gastos cada día</title>
+    <meta name="description" content="Gasta con calma, ahorra más. DailyWise es una app de finanzas personales que estará disponible próximamente." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#06302D" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/dw/fonts/poppins-latin-700-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/dw/fonts/poppins-latin-400-normal.woff2" />
+    {/* Sin JavaScript la historia queda como tarjetas quietas. */}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header>
+      <a class="logo" href="#inicio"><Marca t={36} />DailyWise</a>
+      <a class="enlace" href="#lista">Lista de espera</a>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="inicio">
+        <div class="escena" data-wise data-vertical={vertical}>
+          <picture>
+            <source media={vertical} srcset="/wise/wise-m.webp" width="960" height="720" />
+            <img src="/wise/wise.webp" width="1920" height="1080" alt="Wise, la llama de DailyWise, sobre una mesa verde con monedas flotando y un teléfono al fondo." fetchpriority="high" />
+          </picture>
+          <video muted playsinline preload="auto" tabindex="-1" aria-hidden="true" data-src="/wise/nivel.mp4" data-movil="/wise/nivel-m.mp4"></video>
+        </div>
+        <h1>Domina tus gastos cada día</h1>
+        <div class="invita">
+          <p>Gasta con calma, ahorra más.</p>
+          <ListaEspera id="correo" />
+          <Sello id="sello-inicio" />
+        </div>
+      </section>
+
+      <Historia />
+
+      <section class="lista" id="lista" aria-labelledby="t-lista" data-asoma>
+        <img src="/wise/wise-derecha.webp" width="900" height="900" alt="" loading="lazy" decoding="async" />
+        <div>
+          <h2 id="t-lista">Entérate cuando esté lista</h2>
+          <ListaEspera id="correo-final" />
+          <div class="cerca"><Insignias /><Sello id="sello-final" /></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="logo" href="#inicio"><Marca t={32} />DailyWise</a>
+      <p id="privacidad"><b>Política de privacidad:</b> pendiente. Se publicará antes de recibir correos.</p>
+      <p><b>Contacto:</b> pendiente.</p>
+      <p class="fecha">© 2026 DailyWise</p>
+    </footer>
+
+    <script>
+      import { wise } from '../scripts/wise';
+      wise(document.querySelector<HTMLElement>('[data-wise]')!);
+
+      // El cierre aparece una vez, al llegar desde la historia.
+      const cierre = document.querySelector<HTMLElement>('[data-asoma]')!;
+      const llega = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        llega.disconnect();
+        cierre.classList.add('visible');
+      }, { threshold: 0.2 });
+      llega.observe(cierre);
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url("/dw/fonts/poppins-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url("/dw/fonts/poppins-latin-600-normal.woff2") format("woff2")}
+  @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url("/dw/fonts/poppins-latin-700-normal.woff2") format("woff2")}
+  @font-face{font-family:"Red Hat Mono";font-weight:500;font-display:swap;src:url("/dw/fonts/red-hat-mono-latin-500-normal.woff2") format("woff2")}
+
+  :root{
+    --fondo:#06302D;--panel:#0F766E;--menta:#5EEAD4;--niebla:#D9F2EE;--tx:#F8F9FA;--ambar:#F59E0B;--ambar-h:#FFB534;--tinta:#202124;--mal:#FFB4AB;
+    --pag:clamp(20px,5vw,80px);--aire:clamp(96px,14vw,200px);--sale:cubic-bezier(.23,1,.32,1);
+  }
+  *,::before,::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  body{margin:0;overflow-x:clip;background:var(--fondo);color:var(--tx);font:400 1.0625rem/1.6 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,p,dl,dd,ul{margin:0;padding:0}
+  ul{list-style:none}
+  h1,h2{font-weight:700;line-height:1.06;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word}
+  h2{font-size:clamp(2.1rem,4.6vw,4rem)}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-underline-offset:5px}
+  section,#privacidad{scroll-margin-top:24px}
+  :focus-visible{outline:3px solid var(--menta);outline-offset:4px}
+  ::selection{background:var(--menta);color:var(--tinta)}
+
+  .saltar{position:absolute;left:16px;top:-80px;z-index:9;padding:12px 20px;border-radius:12px;background:var(--tx);color:var(--tinta)}
+  .saltar:focus{top:12px}
+  .logo,.enlace{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+  .logo{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+  header .enlace{font-size:.95rem;white-space:nowrap}
+  header{gap:12px;position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pag)}
+  .boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:16px;background:var(--ambar);color:var(--tinta);font:600 1.05rem/1.3 Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .16s var(--sale),background-color .16s ease}
+  .boton:active{transform:scale(.97)}
+  @media(hover:hover) and (pointer:fine){.boton:hover{background:var(--ambar-h)}}
+  .nota{font-size:.95rem;color:var(--niebla)}
+
+  .hero{position:relative;height:100svh;min-height:380px;overflow:clip}
+  .escena{position:absolute;inset:0}
+  .escena img,.escena video,.escena canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+  .escena video{opacity:0;pointer-events:none}
+  .escena.viva video:first-of-type{opacity:1}
+  .escena::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--fondo))}
+  .hero h1,.invita{position:absolute;z-index:1;top:47%;transform:translateY(-50%)}
+  .hero h1{left:var(--pag);width:29vw;font-size:clamp(2.4rem,min(4.5vw,9svh),5.4rem)}
+  .invita{right:var(--pag);width:max(17.5vw,205px);display:grid;justify-items:start;gap:24px}
+  .invita>p{font-size:clamp(1.15rem,1.7vw,1.7rem);line-height:1.35;text-wrap:balance}
+
+  .invita form{width:100%}
+  .invita .campo .boton{width:100%}
+  .invita .campo input{flex-basis:100%}
+  .invita .nota{font-size:.875rem;line-height:1.45}
+
+  .lista,footer{max-width:1440px;margin-inline:auto}
+  .lista{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,6vw,96px);padding:var(--aire) var(--pag)}
+  .lista img{width:100%;height:auto;aspect-ratio:1;border-radius:32px}
+  .lista form{margin-top:clamp(28px,4vw,48px)}
+  .cerca{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(28px,3vw,40px)}
+
+  footer{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding:40px var(--pag) calc(40px + env(safe-area-inset-bottom,0px))}
+  footer p{font-size:.95rem;color:var(--niebla)}
+  footer .fecha{margin-left:auto}
+  .fecha{font-family:"Red Hat Mono",ui-monospace,monospace;font-weight:500}
+
+  /* La misma consulta que `vertical`, arriba. */
+  @media (max-aspect-ratio:4/3),(max-width:900px) and (min-height:481px){
+    .hero{height:auto;min-height:max(100svh,560px);display:flex;flex-direction:column;gap:16px;padding:0 var(--pag) 32px}
+    .escena{position:relative;inset:auto;flex:1 0 auto;height:56svh;min-height:300px;margin-inline:calc(var(--pag)*-1)}
+    .escena img,.escena video,.escena canvas{object-position:50% 55%}
+    .hero h1,.invita{position:static;transform:none;width:auto}
+    .hero h1{font-size:clamp(2.1rem,min(9.6vw,6svh),4.6rem);max-width:13ch}
+    .invita{gap:16px}
+    .invita form{max-width:480px}
+  }
+  /* Tabletas: título y formulario lado a lado, para que Wise quepa entero. */
+  @media (max-aspect-ratio:4/3) and (min-width:701px),(min-width:701px) and (max-width:900px) and (min-height:481px){
+    .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(300px,1fr) auto;gap:16px 40px}
+    .escena{grid-column:1/-1;height:auto}
+    .hero h1{align-self:start}
+    .invita{position:relative;top:auto}
+    .invita .sello{position:absolute;right:calc(100% + 64px);bottom:0}
+  }
+  @media (max-width:700px){
+    .lista{grid-template-columns:minmax(0,1fr)}
+    .campo .boton{width:100%}
+    footer .fecha{margin-left:0}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .js [data-asoma]>*{opacity:0;translate:0 24px;transition:opacity .7s var(--sale),translate .7s var(--sale)}
+    .js [data-asoma]>:last-child{transition-delay:.08s}
+    .js [data-asoma].visible>*{opacity:1;translate:0 0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton{transition:background-color .16s ease}.boton:active{transform:none}}
+</style>
