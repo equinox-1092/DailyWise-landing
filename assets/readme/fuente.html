@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Fuente de portada.webp y recorrido.webp. Cada <section> se captura a 1200 px de ancho y escala 2. -->
+<!-- Fuente de portada.webp, recorrido.webp y wise.webp. Cada <section> se captura a 1200 px de ancho y escala 2.
+     escenas/ guarda capturas de la propia landing, sin botones ni textos encima. -->
 <html lang="es">
 <meta charset="utf-8">
 <title>Imágenes del README</title>
@@ -7,40 +8,35 @@
   @font-face{font-family:Poppins;font-weight:700;src:url(../../public/dw/fonts/poppins-latin-700-normal.woff2)}
   @font-face{font-family:Poppins;font-weight:400;src:url(../../public/dw/fonts/poppins-latin-400-normal.woff2)}
   *{box-sizing:border-box;margin:0}
-  body{width:1200px;font-family:Poppins;color:#F8F9FA;background:#fff}
+  body{width:1200px;font-family:Poppins;color:#F8F9FA;background:transparent}
   section{position:relative;width:1200px;overflow:hidden;border-radius:26px;background:#06302D}
-  .escena{position:absolute;overflow:hidden}
-  .escena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  #portada{height:560px}
-  #portada .escena{left:226px;top:-34px;width:1090px;height:613px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
-  .logo{position:absolute;left:60px;top:52px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:34px;letter-spacing:-.02em}
-  .logo img{width:56px;height:56px}
-  h1{position:absolute;left:60px;top:158px;font-size:66px;line-height:1.04;letter-spacing:-.045em}
-  #portada p{position:absolute;left:60px;top:388px;width:340px;font-size:24px;line-height:1.4;color:#D9F2EE}
-  #recorrido{height:650px;padding:28px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:330px 1fr;gap:14px}
-  .t{position:relative;overflow:hidden;border-radius:16px}
-  .t:nth-child(-n+3){grid-column:span 4}
-  .t:nth-child(n+4){grid-column:span 3}
-  .t img{position:absolute;height:var(--a);left:var(--x);top:var(--y,0px);max-width:none}
-  .t b{position:absolute;right:0;top:0;padding:8px 16px 9px 18px;border-radius:0 0 0 14px;background:#06302D;font-size:23px;line-height:1.2;letter-spacing:-.01em}
+  #portada{height:640px}
+  #portada>img{position:absolute;left:0;top:-76px;width:1200px}
+  .logo{position:absolute;left:58px;top:46px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:36px;letter-spacing:-.02em}
+  .logo img{width:58px;height:58px}
+  h1{position:absolute;left:58px;bottom:46px;width:372px;padding:24px 28px 26px;border-radius:22px;background:#042220;font-size:31px;line-height:1.22;letter-spacing:-.025em}
+  #recorrido{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  #recorrido img{display:block;width:100%;border-radius:14px}
+  #wise{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  figure{overflow:hidden;border-radius:14px}
+  figure img{display:block;width:100%}
+  figcaption{padding:12px 0 16px;background:#042220;font-weight:700;font-size:30px;line-height:1.2;letter-spacing:-.02em;text-align:center}
 </style>
 
 <section id="portada">
-  <div class="escena"><img src="../../public/world/0-hero.webp" alt=""><img src="../../public/world/0-hero-app.webp" alt=""></div>
+  <img src="escenas/parada-1.webp" alt="">
   <div class="logo"><img src="../../public/favicon.svg" alt="">DailyWise</div>
-  <h1>¿Cuánto<br>puedes gastar<br>hoy?</h1>
-  <p>La página de la app que te lo dice y premia tus rachas de ahorro.</p>
+  <h1>La página de la app que te dice cuánto puedes gastar hoy</h1>
 </section>
 
-<section id="recorrido"></section>
+<section id="recorrido">
+  <img src="escenas/parada-2.webp" alt=""><img src="escenas/parada-3.webp" alt=""><img src="escenas/parada-4.webp" alt="">
+  <img src="escenas/parada-5.webp" alt=""><img src="escenas/parada-6.webp" alt=""><img src="escenas/parada-7.webp" alt="">
+</section>
 
-<script>
-  // Nombre, archivo, alto de la imagen y desplazamiento que deja la escena centrada en su recuadro.
-  const P = [['Inicio', '0-hero'], ['Ingreso', '1-ingreso'], ['Presupuesto', '2-presupuesto'], ['Gasto', '3-gasto'], ['Racha', '4-racha'], ['Meta', '5-meta'], ['Semana', '6-cierre']];
-  const X = [0.62, 0.62, 0.52, 0.56, 0.6, 0.66, 0.51];
-  document.getElementById('recorrido').innerHTML = P.map(([n, f], i) => {
-    const w = i < 3 ? 372 : 275, a = i < 3 ? 330 : i < 6 ? 250 : 520;
-    return `<div class="t" style="--a:${a}px;--x:${w / 2 - (a * 16 / 9) * X[i]}px;--y:${i < 6 ? 0 : -225}px"><img src="../../public/world/${f}.webp" alt=""><img src="../../public/world/${f}-app.webp" alt=""><b>${n}</b></div>`;
-  }).join('');
-</script>
+<section id="wise">
+  <figure><img src="escenas/wise-mira.webp" alt=""><figcaption>Sigue tu cursor</figcaption></figure>
+  <figure><img src="escenas/wise-apk.webp" alt=""><figcaption>Sonríe con el APK</figcaption></figure>
+  <figure><img src="escenas/wise-github.webp" alt=""><figcaption>Guiña con GitHub</figcaption></figure>
+</section>
 </html>
