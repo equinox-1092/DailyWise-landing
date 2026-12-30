@@ -84,11 +84,11 @@ src/
 ├── scripts/      Teléfono 3D, Wise e interacciones
 └── styles/       Estilos propios y Tailwind con prefijo tw:
 public/
+├── DailyWise-*.apk  La app que se descarga desde la página
 ├── capturas/     Pantallas reales de la app, con datos de ejemplo
 ├── dw/           Fuentes, ícono e imagen para compartir
 ├── secciones/    Clip de Privacidad
 └── wise/         Imágenes y clips de Wise; -m para teléfono
-app/              APK que se descarga desde la página
 media/            Escenas y clips originales
 assets/readme/    Imágenes de este README
 ```
@@ -103,8 +103,8 @@ assets/readme/    Imágenes de este README
 
 <br>
 
-1. Reemplaza `app/app-release.apk`.
-2. Cambia la versión en [`src/lib/apk.ts`](src/lib/apk.ts). El nombre de la descarga y el texto de la página la toman de ahí.
+1. Borra el `DailyWise-<versión>.apk` que está en `public/`.
+2. Copia ahí el nuevo, con su versión en el nombre: `DailyWise-1.13.13.apk`. La página toma de ese nombre el enlace y el texto de la versión.
 
 </details>
 
